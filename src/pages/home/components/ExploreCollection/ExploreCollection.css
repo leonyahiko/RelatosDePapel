@@ -1,0 +1,24 @@
+.explore-collection
+{
+    width: 100%;
+    grid-column: 1/5;
+    background-color: var(--bg-second);
+    padding: .5rem .3rem;
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap:20px;
+}
+
+.explore-collection__container-title
+{
+    width:90%;
+    padding: .5rem .3rem;
+}
+
+.container-title__titleSec
+{
+    font-size: 1rem;
+}

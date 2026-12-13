@@ -1,0 +1,53 @@
+:root {
+    --ambiente: #E8EDF7;
+    --destacado: #FDF4E7;
+    --discreto: #F4F5F7;
+ }
+
+.container-novedad {
+    display: inline-flex; /* Ocupa solo lo que mide el badge, no toda la fila */
+    width: fit-content;
+}
+
+.novedad {
+    font-size: 12px;
+    padding: 0.4rem;
+    display: flex;
+    justify-content: flex-start; /* Alineado a la izquierda por defecto */
+    align-items: center;
+}
+
+.ambiente {
+    border-radius: 20px;
+    background-color: var(--ambiente);
+    border: 2px solid var(--borde-ambiente);
+}
+
+.destacado {
+    border-radius: 10px;
+    background-color: var(--destacado);
+    border: 2px solid var(--borde-destacado);
+    color: var(--bg-acent2, #5C4D1E);
+    font-weight: 700;
+    font-size: 12px;
+}
+
+.discreto {
+    border-radius: 8px;
+    background-color: var(--discreto);
+    border: 2px solid var(--borde-discreto);
+}
+
+.icono,
+.icono2 {
+    display: inline-flex;
+    align-items: center;
+}
+
+.icono {
+    margin-right: 10px;
+}
+
+.icono2 {
+    margin-left: 10px;
+}

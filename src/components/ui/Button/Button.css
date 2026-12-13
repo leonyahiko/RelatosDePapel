@@ -1,0 +1,78 @@
+/*Estilos generales para los botones*/
+.button
+{
+    padding: 12px 16px;
+    border-radius: 8px;
+    border: none;
+    font-family: var(--font-familyPpal);
+    box-shadow: 0 0 5px var(--bg-border);
+    cursor: pointer;
+    transition: background .5s ease;
+}
+
+/*Estilos generales para los links en forma de botones*/
+.linkButton
+{
+    display: inline-block;
+    text-decoration: none;
+}
+
+.fullWidth
+{
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/*Estilos para el botón azúl oscuro (pPal)*/
+.btnPpal
+{
+    background-color: var(--bg-btnPpal);
+    color: var(--color-textBtnPpal);
+    border: 2px solid var(--bg-btnActivePpal);
+}
+
+
+/*Estilos para el botón transparente con borde de color primario (Secundario)*/
+.btnSecond
+{
+    background-color: var(--bg-btnSecond);
+    color: var(--color-textBtnSecond);
+    border: 2px solid var(--bg-border);
+    transition: background .5s ease, border-color .5s ease;
+}
+
+
+/*Estilos para el botón que cambia de color a claro al pasar el mouse*/
+.btnAcent
+{
+    background-color: var(--bg-btnPpal);
+    color: var(--color-textBtnPpal);
+    &:hover
+    {
+        background-color: var(--bg-acent2);
+    }
+
+}
+
+.btnFullAcent
+{
+    background-color: var(--bg-acent2);
+    color: var(--color-textBtnPpal);
+}
+
+/*Estilo para que funcione el hover solo en versión escritorio*/
+@media (min-width: 1024px)
+{
+    .btnPpal:hover
+    {
+        background-color: var(--bg-btnHoverPpal);
+    }
+
+    .btnSecond:hover
+    {
+        background-color: var(--bg-btnHoverSecond);
+    }
+
+}

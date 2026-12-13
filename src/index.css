@@ -1,0 +1,90 @@
+*{ margin: 0; padding: 0; box-sizing: border-box;} /*Reset de la pagina*/
+
+/*Se utiliza el tipo de letra Jakarta*/
+@font-face 
+{
+  font-family: 'jakarta';
+  src: url('./assets/fonts/PlusJakartaSans-Medium.ttf') format('truetype');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+/*Variables globales*/
+:root
+{
+
+/* --------------------------------------------------------------- Variables de estilo para la pagina ---------------------------------------------------------------------- */
+  /*Familia de fuentes*/
+  --font-familyPpal: "jakarta",sans-serif;      /*Variable que establece el tipo de fuente principal*/
+  --font-familySecond: "Roboto", sans-serif;    /*Variable que establece el tipo de fuente secundario o alterno*/
+
+  /*Colores de fondo*/
+  --bg-Ppal: #F4F5F7;                         /*Color de fondo principal de la pagina*/
+  --bg-second: #FFFFFF;                       /*Color de fondo secundario de la pagina*/
+  --bg-acent1: #1E2E5C;                       /*Color de fondo para acentos y explorar catálogos*/
+  --bg-acent2: #5C4D1E;                       /*Color de fondo para acentos de resalte exclusivo (botones, aviso urgente)*/
+  --bg-border:#D3DDF5;                        /*Color de bordes, divisores y tarjetas */
+  --bg-shadow: #E2E8F0;                       /*Color de sombra para elementos flotantes*/
+
+  /*Colores de texto*/
+  --color-textPpal:#1A202C;                   /*Color de texto principal de la pagina*/
+  --color-textSecond:#5A6577;                 /*Color de texto para subtitulos descriptivos y enlaces del menú*/
+
+/* ---------------------------------------------------------------- Variables de estilos para botones ---------------------------------------------------------------------- */
+
+  /*Colores de botones principales*/
+  --bg-btnPpal:#1E2E5C;                       /*Color de fondo para botones primarios*/
+  --bg-btnHoverPpal:#141F40;                  /*Color de fondo para botones primarios cuado pasa el ratón*/
+
+  /*Colores de botones secundarios*/
+  --bg-btnSecond: #EAEFFA;                    /*Color de fondo de para botones secundarios*/
+  --bg-btnHoverSecond:var(--bg-border);         /*Color de fondo para botones secundarios cuando pasa el ratón*/
+
+  /*Colores de texto para botones*/
+  --color-textBtnPpal:#FFFFFF;                /*Color de texto del botón principal*/
+  --color-textBtnSecond:#1E2E5C;              /*Color de fondo del botón secundario y basico*/
+
+  /*Otros bordes y/o fondos claros para iconos o tarjetas*/
+
+    --borde-destacado: #f4d9b4;
+    --borde-ambiente: #d6e1f6;
+    --borde-discreto: #E2E8F0;
+
+
+/*---------------------------------------------------------------------- Cierre de variables ----------------------------------------------------------------------*/
+}
+
+/*Estilos para todo el contenido de la página*/
+body
+{
+  font-family: var(--font-familyPpal);         /*Familia de fuente Ppal para todo el contenido de la pagina por default*/
+  
+}
+
+/*Estilo general para los títulos de la página*/
+h1,h2{
+  color: var(--color-textPpal);
+  font-weight: 700;
+}
+
+/*Títulos principal de la página*/
+h1{
+  font-size: 3rem;
+}
+
+/*Títulos normal de las secciones*/
+h2{
+  font-size: 2rem;
+}
+
+/*Subtitulos de la página*/
+h3
+{
+  font-size: 1.2rem;
+  color: var(--color-textSecond);
+}
+
+
+
+

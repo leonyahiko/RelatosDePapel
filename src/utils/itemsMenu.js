@@ -1,0 +1,27 @@
+export const items = [
+    {
+        id:'home',
+        title:'Inicio',
+        link:'/'
+    },
+        {
+        id:'book',
+        title:'Libros',
+        link:'/about'
+    },
+    {
+        id:'services',
+        title:'Servicios',
+        link:'/services'
+    },
+        {
+        id:'projects',
+        title:'Proyectos',
+        link:'/project'
+    },
+    {
+        id:'contact',
+        title:'Contacto',
+        link:'/contact'
+    },
+]

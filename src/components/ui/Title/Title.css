@@ -1,0 +1,22 @@
+.sec-title
+{
+    text-align: center;
+    font-size: .9rem;
+    margin-bottom: .5rem;
+}
+
+.primary-title
+{
+    text-align: center;
+    font-size: 1.4rem;
+    margin-bottom: 1rem;
+}
+
+.color-acent
+{
+    color: var(--bg-acent2);
+}
+.color-title
+{
+    color: var(--bg-acent1);
+}

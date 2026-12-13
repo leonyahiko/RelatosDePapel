@@ -1,0 +1,35 @@
+:root
+{
+    --cols:4; /*Variable que establece el número de columnas que tendrá el contenedor principal*/
+    --gap:1rem;
+}
+
+.ui-container
+{
+    width: 100%;
+    display: grid;
+    grid-template-columns: repeat(var(--cols),minmax(0,1fr)); /*Con minmax hacemos que un componente grande no desborde la columna*/
+
+}
+
+/*---------------------------------------------------------- Versión para tabletas ------------------------------------------------------*/
+@media (min-width:768px)
+{
+    .ui-container
+    {
+        --cols:8;
+
+    }
+}
+
+
+/*---------------------------------------------------------- Versión para laptop ------------------------------------------------------*/
+@media (min-width:1024px)
+{
+    .ui-container
+    {
+        --cols:12;
+
+    }
+}
+
