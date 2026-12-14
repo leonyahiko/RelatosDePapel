@@ -20,3 +20,27 @@
 {
     color: var(--bg-acent1);
 }
+
+@media (min-width:768px)
+{
+    .primary-title
+    {
+        font-size:clamp(2.2rem, 1.825rem + 1.2vw, 2.5rem);
+    }
+    .sec-title
+    {
+        font-size: clamp(1.2rem, 0.825rem + 1.2vw, 1.5rem);
+    }
+}
+
+@media (min-width:1024px)
+{
+    .primary-title
+    {
+        font-size:2.2rem;
+    }
+    .sec-title
+    {
+        font-size: clamp(1.2rem, 0.825rem + 1.2vw, 1.5rem);
+    }
+}

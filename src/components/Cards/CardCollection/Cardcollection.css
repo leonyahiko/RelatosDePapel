@@ -1,7 +1,47 @@
 .card-collection
 {
-    background-color: red;
-    width: 100px;
-    height: 10px;
+    width: 160px;
+    height: 230px;
+    display: flex;
+    flex-direction: column;
+    justify-content: start;
+    align-items: center;
 }
 
+.card-collection__container-image
+{
+    width: 100%;
+    height: 80%;
+}
+
+.card-collection__container-image .image
+{
+    width: 100%;
+    height: 100%;
+}
+
+.card-collection__container-link
+{
+    width: 100%;
+    height: 20%;
+    background-color: var(--bg-btnPpal);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    
+    & a 
+    {
+        text-decoration: none;
+        font-size: 1rem;
+        color: var(--color-textBtnPpal);
+    }
+}
+
+@media (min-width:1280px)
+{
+    .card-collection
+    {
+        width: 240px;
+        height: 370px;
+    }
+}

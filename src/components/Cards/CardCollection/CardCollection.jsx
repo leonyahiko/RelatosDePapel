@@ -1,15 +1,17 @@
-/*Detalle: Tarjeta que tomará la imagen y un enlace para dirigir a una nueva sección (como comprar, etc) */
-import "./CardCollection.css"
+import "./Cardcollection.css"
 import { Link } from "react-router-dom"
-export const CardCollection = ({img, title,url}) => {
+import {ArrowUpRight} from "lucide-react"
+const CardCollection = ({image, link, text}) => {
   return (
     <div className="card-collection">
-      <div className="card-collection__image-container">
-        <img src={img} alt={title} className="image" />
-      </div>
-      <Link to={`/${url}`} className="card-collection__link">
-        {title}
-      </Link>
+        <div className="card-collection__container-image">
+            <img src={image} alt="Caratula" className="image" />
+        </div>
+        <div  className="card-collection__container-link">
+            <Link to={link}>{text} <ArrowUpRight size={16} color="#FFFFFF" strokeWidth={3} /></Link>
+        </div>
     </div>
   )
 }
+
+export default CardCollection
