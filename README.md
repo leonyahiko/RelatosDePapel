@@ -70,4 +70,40 @@ Carpetas principales:
 - Hooks/: Contiene todos los hooks personalizados
 - Types/: Contiene todos los componentes para el cambio de idiomas
 
+La carpeta principal del grupo es Pages, donde va alojar todas las carpetas de uso principal. A continuación se muestra el mapa que contiene exclusivamente Pages:
 
+```text
+src/pages/
+├── home/                   # (Ya la tienes - Landing Page)
+├── catalogo/                # Vista principal de todos los libros y filtros
+│   ├── components/
+│   │   ├── FilterSidebar/  # Filtros por género, precio, autor
+│   │   └── SortBar/        # Ordenar por precio, popularidad, etc.
+│   ├── Catalog.jsx
+│   └── Catalog.css
+├── libro/             # Vista al hacer clic en un libro específico
+│   ├── components/
+│   │   └── BookReviews/    # Reseñas y calificaciones del libro
+│   ├── BookDetail.jsx
+│   └── BookDetail.css
+├── carrito/                   # Vista del carrito de compras completo
+│   ├── components/
+│   │   └── CartSummary/    # Resumen de subtotal, envío y botón pagar
+│   ├── Cart.jsx
+│   └── Cart.css
+├── checkout/               # Vista de formulario de envío y pago
+│   ├── Checkout.jsx
+│   └── Checkout.css
+└── notFound/               # Página 404 por si entran a una ruta inválida
+    └── NotFound.jsx
+```
+
+Se acordó entonces con el grupo de trabajo lo siguiente:
+
+- Landing: Cristian
+- Inicio de sesión: Cristian
+- Página principal: Fabian
+- Detalle del libro: Gina
+- Carrito: Jair
+- Checkout: Camilo
+- Perfil: Camilo
