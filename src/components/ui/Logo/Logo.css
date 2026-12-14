@@ -3,14 +3,29 @@
     display:flex;
     align-items:center;
     gap:10px;
-    font-size:20px;
-    font-weight:bold;
+    font-weight:700;
     color:var(--bg-btnActivePpal);
     text-decoration:none;
+    font-family: var(--font-family);
+}
+
+.logo-text
+{
+    font-size:1.25rem;
+    display:none
 }
 
 .logo-img
 {
     width:30px;
     height:30px;
+}
+
+@media (min-width: 768px)
+{
+
+    .logo-text
+    {
+        display:inline-block;
+    }
 }
