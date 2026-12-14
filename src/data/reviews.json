@@ -1,0 +1,578 @@
+[
+  {
+    "id": "review-001",
+    "bookId": "book-001",
+    "userId": "user-002",
+    "rating": 5,
+    "comment": "Me gustó que cada visita cambiara la idea que Inés tenía de su abuela.",
+    "date": "2026-12-01"
+  },
+  {
+    "id": "review-002",
+    "bookId": "book-001",
+    "userId": "user-001",
+    "rating": 4,
+    "comment": "Habría pasado otro capítulo en el vivero con los vecinos.",
+    "date": "2026-12-06"
+  },
+  {
+    "id": "review-003",
+    "bookId": "book-002",
+    "userId": "user-003",
+    "rating": 5,
+    "comment": "Reconocí las pequeñas amistades de mis viajes al trabajo.",
+    "date": "2026-08-26"
+  },
+  {
+    "id": "review-004",
+    "bookId": "book-002",
+    "userId": "user-004",
+    "rating": 4,
+    "comment": "Al principio confundí a dos pasajeros, pero la última parada me emocionó.",
+    "date": "2026-08-20"
+  },
+  {
+    "id": "review-005",
+    "bookId": "book-003",
+    "userId": "user-003",
+    "rating": 4,
+    "comment": "Los diálogos de los hermanos suenan a discusiones de mi familia.",
+    "date": "2026-06-22"
+  },
+  {
+    "id": "review-006",
+    "bookId": "book-003",
+    "userId": "user-002",
+    "rating": 3,
+    "comment": "La decisión sobre la escuela se resuelve un poco rápido.",
+    "date": "2026-07-08"
+  },
+  {
+    "id": "review-007",
+    "bookId": "book-004",
+    "userId": "user-004",
+    "rating": 5,
+    "comment": "Las escenas del taller tienen un humor que no esperaba.",
+    "date": "2026-07-23"
+  },
+  {
+    "id": "review-008",
+    "bookId": "book-004",
+    "userId": "user-005",
+    "rating": 5,
+    "comment": "Me quedo con el capítulo de las mangas desiguales.",
+    "date": "2026-08-08"
+  },
+  {
+    "id": "review-009",
+    "bookId": "book-005",
+    "userId": "user-002",
+    "rating": 4,
+    "comment": "Una sola caja de fruta basta para entender la pelea.",
+    "date": "2026-12-02"
+  },
+  {
+    "id": "review-010",
+    "bookId": "book-005",
+    "userId": "user-003",
+    "rating": 3,
+    "comment": "La historia del abuelo me interesó más que el reparto.",
+    "date": "2026-09-30"
+  },
+  {
+    "id": "review-011",
+    "bookId": "book-006",
+    "userId": "user-003",
+    "rating": 5,
+    "comment": "Seguí el camino con un mapa dibujado en mi cuaderno.",
+    "date": "2026-08-03"
+  },
+  {
+    "id": "review-012",
+    "bookId": "book-006",
+    "userId": "user-002",
+    "rating": 4,
+    "comment": "La relación con el padre crece a través de gestos mínimos.",
+    "date": "2026-08-09"
+  },
+  {
+    "id": "review-013",
+    "bookId": "book-007",
+    "userId": "user-006",
+    "rating": 5,
+    "comment": "Volví a leer las fechas del cuaderno al terminar.",
+    "date": "2026-11-24"
+  },
+  {
+    "id": "review-014",
+    "bookId": "book-007",
+    "userId": "user-001",
+    "rating": 5,
+    "comment": "La barquera me cayó bien desde que decidió quedarse.",
+    "date": "2026-06-29"
+  },
+  {
+    "id": "review-015",
+    "bookId": "book-008",
+    "userId": "user-004",
+    "rating": 4,
+    "comment": "Me divertí comparando los planos con las pistas de recepción.",
+    "date": "2026-07-15"
+  },
+  {
+    "id": "review-016",
+    "bookId": "book-008",
+    "userId": "user-005",
+    "rating": 3,
+    "comment": "El acertijo de la llave merecía un desenlace más largo.",
+    "date": "2026-10-22"
+  },
+  {
+    "id": "review-017",
+    "bookId": "book-009",
+    "userId": "user-003",
+    "rating": 5,
+    "comment": "Casi se oye el campanario cuando cae la nieve.",
+    "date": "2026-10-31"
+  },
+  {
+    "id": "review-018",
+    "bookId": "book-009",
+    "userId": "user-001",
+    "rating": 4,
+    "comment": "La pista de las huellas me despistó por completo.",
+    "date": "2026-09-19"
+  },
+  {
+    "id": "review-019",
+    "bookId": "book-010",
+    "userId": "user-006",
+    "rating": 5,
+    "comment": "La parte del concurso tiene un ritmo fantástico.",
+    "date": "2026-10-17"
+  },
+  {
+    "id": "review-020",
+    "bookId": "book-010",
+    "userId": "user-001",
+    "rating": 3,
+    "comment": "La explicación de las dos grabaciones me pareció algo enredada.",
+    "date": "2026-05-26"
+  },
+  {
+    "id": "review-021",
+    "bookId": "book-011",
+    "userId": "user-003",
+    "rating": 5,
+    "comment": "Las escenas vistas desde la cocina me tuvieron en vilo.",
+    "date": "2026-08-26"
+  },
+  {
+    "id": "review-022",
+    "bookId": "book-011",
+    "userId": "user-006",
+    "rating": 4,
+    "comment": "Me gustó intentar descifrar las señales antes que la protagonista.",
+    "date": "2026-10-21"
+  },
+  {
+    "id": "review-023",
+    "bookId": "book-012",
+    "userId": "user-002",
+    "rating": 4,
+    "comment": "La ruta de autobús es una pista muy ingeniosa.",
+    "date": "2026-08-11"
+  },
+  {
+    "id": "review-024",
+    "bookId": "book-012",
+    "userId": "user-005",
+    "rating": 2,
+    "comment": "Hay demasiadas vueltas al depósito para mi gusto.",
+    "date": "2026-11-23"
+  },
+  {
+    "id": "review-025",
+    "bookId": "book-013",
+    "userId": "user-001",
+    "rating": 5,
+    "comment": "La idea de usar las cosechas como lastre da mucho juego.",
+    "date": "2026-08-24"
+  },
+  {
+    "id": "review-026",
+    "bookId": "book-013",
+    "userId": "user-002",
+    "rating": 5,
+    "comment": "Me encantaría volver a volar con la tripulación de Oria.",
+    "date": "2026-11-02"
+  },
+  {
+    "id": "review-027",
+    "bookId": "book-014",
+    "userId": "user-001",
+    "rating": 5,
+    "comment": "Después de leerlo intentamos doblar nuestro propio dragón.",
+    "date": "2026-09-12"
+  },
+  {
+    "id": "review-028",
+    "bookId": "book-014",
+    "userId": "user-005",
+    "rating": 4,
+    "comment": "Los cambios de escala entre el taller y el atlas son preciosos.",
+    "date": "2026-09-16"
+  },
+  {
+    "id": "review-029",
+    "bookId": "book-015",
+    "userId": "user-004",
+    "rating": 5,
+    "comment": "La escena del estanque fue mi favorita.",
+    "date": "2026-09-21"
+  },
+  {
+    "id": "review-030",
+    "bookId": "book-015",
+    "userId": "user-002",
+    "rating": 3,
+    "comment": "Las reglas de las sombras tardan bastante en quedar claras.",
+    "date": "2026-10-06"
+  },
+  {
+    "id": "review-031",
+    "bookId": "book-016",
+    "userId": "user-001",
+    "rating": 5,
+    "comment": "Leí en voz alta los ensayos del coro.",
+    "date": "2026-06-23"
+  },
+  {
+    "id": "review-032",
+    "bookId": "book-016",
+    "userId": "user-006",
+    "rating": 4,
+    "comment": "El viaje por los tejados se me hizo corto.",
+    "date": "2026-11-24"
+  },
+  {
+    "id": "review-033",
+    "bookId": "book-017",
+    "userId": "user-005",
+    "rating": 4,
+    "comment": "Las tormentas hacen que hasta el mapa sea imprevisible.",
+    "date": "2026-08-12"
+  },
+  {
+    "id": "review-034",
+    "bookId": "book-017",
+    "userId": "user-001",
+    "rating": 3,
+    "comment": "Quería saber más de la vida de la mensajera antes del encargo.",
+    "date": "2026-05-28"
+  },
+  {
+    "id": "review-035",
+    "bookId": "book-018",
+    "userId": "user-003",
+    "rating": 4,
+    "comment": "Cada repetición de la sobremesa añade un detalle divertido.",
+    "date": "2026-06-25"
+  },
+  {
+    "id": "review-036",
+    "bookId": "book-018",
+    "userId": "user-004",
+    "rating": 5,
+    "comment": "La mezcla de relojería y botánica funciona de maravilla.",
+    "date": "2026-10-29"
+  },
+  {
+    "id": "review-037",
+    "bookId": "book-019",
+    "userId": "user-001",
+    "rating": 4,
+    "comment": "El trabajo de clasificar paquetes resulta sorprendentemente tenso.",
+    "date": "2026-11-05"
+  },
+  {
+    "id": "review-038",
+    "bookId": "book-019",
+    "userId": "user-002",
+    "rating": 5,
+    "comment": "Las cartas familiares hacen cercana la distancia hasta Marte.",
+    "date": "2026-06-10"
+  },
+  {
+    "id": "review-039",
+    "bookId": "book-020",
+    "userId": "user-004",
+    "rating": 5,
+    "comment": "Terminé discutiendo en casa cómo votaríamos el clima.",
+    "date": "2026-07-23"
+  },
+  {
+    "id": "review-040",
+    "bookId": "book-020",
+    "userId": "user-003",
+    "rating": 3,
+    "comment": "Las sesiones del consejo se alargan, pero la primera nube lo compensa.",
+    "date": "2026-09-25"
+  },
+  {
+    "id": "review-041",
+    "bookId": "book-021",
+    "userId": "user-005",
+    "rating": 5,
+    "comment": "Nunca pensé que me importaría tanto un informe de consumo.",
+    "date": "2026-08-13"
+  },
+  {
+    "id": "review-042",
+    "bookId": "book-021",
+    "userId": "user-001",
+    "rating": 4,
+    "comment": "La forma en que el robot aprende a regar me conquistó.",
+    "date": "2026-08-21"
+  },
+  {
+    "id": "review-043",
+    "bookId": "book-022",
+    "userId": "user-001",
+    "rating": 5,
+    "comment": "Los turnos del invernadero transmiten muy bien la urgencia.",
+    "date": "2026-10-11"
+  },
+  {
+    "id": "review-044",
+    "bookId": "book-022",
+    "userId": "user-006",
+    "rating": 3,
+    "comment": "Me costó seguir las órbitas, aunque disfruté de la vida en la estación.",
+    "date": "2026-10-18"
+  },
+  {
+    "id": "review-045",
+    "bookId": "book-023",
+    "userId": "user-001",
+    "rating": 5,
+    "comment": "La conversación por sonar es una de esas ideas que se recuerdan.",
+    "date": "2026-06-24"
+  },
+  {
+    "id": "review-046",
+    "bookId": "book-023",
+    "userId": "user-004",
+    "rating": 5,
+    "comment": "El cocinero merece una novela propia.",
+    "date": "2026-11-29"
+  },
+  {
+    "id": "review-047",
+    "bookId": "book-024",
+    "userId": "user-002",
+    "rating": 4,
+    "comment": "Me gustó el formato de los boletines entre capítulos.",
+    "date": "2026-10-03"
+  },
+  {
+    "id": "review-048",
+    "bookId": "book-024",
+    "userId": "user-003",
+    "rating": 4,
+    "comment": "Las consecuencias del último anuncio me tomaron por sorpresa.",
+    "date": "2026-08-30"
+  },
+  {
+    "id": "review-049",
+    "bookId": "book-025",
+    "userId": "user-002",
+    "rating": 5,
+    "comment": "Las cartas tienen dos voces fáciles de distinguir.",
+    "date": "2026-08-05"
+  },
+  {
+    "id": "review-050",
+    "bookId": "book-025",
+    "userId": "user-003",
+    "rating": 4,
+    "comment": "Adiviné la identidad de ambos pronto y aun así disfruté del encuentro.",
+    "date": "2026-12-06"
+  },
+  {
+    "id": "review-051",
+    "bookId": "book-026",
+    "userId": "user-003",
+    "rating": 4,
+    "comment": "Me dieron ganas de salir en bici a recorrer las plazas.",
+    "date": "2026-06-29"
+  },
+  {
+    "id": "review-052",
+    "bookId": "book-026",
+    "userId": "user-001",
+    "rating": 4,
+    "comment": "Las anécdotas de los abuelos casi se roban la historia.",
+    "date": "2026-11-10"
+  },
+  {
+    "id": "review-053",
+    "bookId": "book-027",
+    "userId": "user-002",
+    "rating": 5,
+    "comment": "La espera entre las dos tazas está muy bien contada.",
+    "date": "2026-09-02"
+  },
+  {
+    "id": "review-054",
+    "bookId": "book-027",
+    "userId": "user-001",
+    "rating": 2,
+    "comment": "El reencuentro me pareció demasiado fácil después de tanto tiempo.",
+    "date": "2026-08-21"
+  },
+  {
+    "id": "review-055",
+    "bookId": "book-028",
+    "userId": "user-002",
+    "rating": 5,
+    "comment": "Las notas escritas al margen son lo mejor del libro.",
+    "date": "2026-07-10"
+  },
+  {
+    "id": "review-056",
+    "bookId": "book-028",
+    "userId": "user-004",
+    "rating": 5,
+    "comment": "Me reí con las quejas de la comunidad por los ensayos.",
+    "date": "2026-11-27"
+  },
+  {
+    "id": "review-057",
+    "bookId": "book-029",
+    "userId": "user-002",
+    "rating": 4,
+    "comment": "La reparación del velero marca muy bien el paso del verano.",
+    "date": "2026-08-04"
+  },
+  {
+    "id": "review-058",
+    "bookId": "book-029",
+    "userId": "user-003",
+    "rating": 3,
+    "comment": "Eché de menos una escena más en alta mar.",
+    "date": "2026-11-29"
+  },
+  {
+    "id": "review-059",
+    "bookId": "book-030",
+    "userId": "user-004",
+    "rating": 4,
+    "comment": "Los dibujos descritos en el cuaderno me parecieron muy reales.",
+    "date": "2026-10-20"
+  },
+  {
+    "id": "review-060",
+    "bookId": "book-030",
+    "userId": "user-005",
+    "rating": 5,
+    "comment": "El paseo colectivo le da un toque de humor al reencuentro.",
+    "date": "2026-11-26"
+  },
+  {
+    "id": "review-061",
+    "bookId": "book-031",
+    "userId": "user-001",
+    "rating": 5,
+    "comment": "Jugamos a imitar cada eco antes de pasar la página.",
+    "date": "2026-10-16"
+  },
+  {
+    "id": "review-062",
+    "bookId": "book-031",
+    "userId": "user-004",
+    "rating": 5,
+    "comment": "El frasco de la risa fue un éxito a la hora de dormir.",
+    "date": "2026-11-29"
+  },
+  {
+    "id": "review-063",
+    "bookId": "book-032",
+    "userId": "user-002",
+    "rating": 4,
+    "comment": "Contamos los instrumentos y los brazos en cada ensayo.",
+    "date": "2026-06-17"
+  },
+  {
+    "id": "review-064",
+    "bookId": "book-032",
+    "userId": "user-004",
+    "rating": 5,
+    "comment": "El pequeño problema del atril nos hizo reír a todos.",
+    "date": "2026-08-20"
+  },
+  {
+    "id": "review-065",
+    "bookId": "book-033",
+    "userId": "user-004",
+    "rating": 5,
+    "comment": "Me gustó que descansar también contara como parte de la aventura.",
+    "date": "2026-07-15"
+  },
+  {
+    "id": "review-066",
+    "bookId": "book-033",
+    "userId": "user-002",
+    "rating": 4,
+    "comment": "Me quedé con ganas de leer más páginas del cuaderno.",
+    "date": "2026-11-04"
+  },
+  {
+    "id": "review-067",
+    "bookId": "book-034",
+    "userId": "user-005",
+    "rating": 5,
+    "comment": "El poema del humedal gana mucho al leerlo despacio.",
+    "date": "2026-10-25"
+  },
+  {
+    "id": "review-068",
+    "bookId": "book-034",
+    "userId": "user-001",
+    "rating": 3,
+    "comment": "Preferí las primeras escalas a los poemas de la ciudad.",
+    "date": "2026-08-24"
+  },
+  {
+    "id": "review-069",
+    "bookId": "book-035",
+    "userId": "user-001",
+    "rating": 4,
+    "comment": "Fue divertido descubrir qué personaje reaparecía en cada cuento.",
+    "date": "2026-07-24"
+  },
+  {
+    "id": "review-070",
+    "bookId": "book-035",
+    "userId": "user-002",
+    "rating": 4,
+    "comment": "El relato de la bibliotecaria da sentido a todo el conjunto.",
+    "date": "2026-11-01"
+  },
+  {
+    "id": "review-071",
+    "bookId": "book-036",
+    "userId": "user-006",
+    "rating": 5,
+    "comment": "El puerto en miniatura es una imagen que se me quedó grabada.",
+    "date": "2026-10-20"
+  },
+  {
+    "id": "review-072",
+    "bookId": "book-036",
+    "userId": "user-001",
+    "rating": 5,
+    "comment": "Me encantó la manera en que los hermanos se reparten las tareas.",
+    "date": "2026-11-11"
+  }
+]

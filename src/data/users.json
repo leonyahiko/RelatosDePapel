@@ -1,0 +1,65 @@
+[
+  {
+    "id": "user-001",
+    "firstName": "Lía",
+    "lastName": "Tejamar",
+    "email": "lector01@example.com",
+    "city": "Valle del Tilo",
+    "favoriteGenre": "Novela",
+    "memberSince": "2025-05-27"
+  },
+  {
+    "id": "user-002",
+    "firstName": "Hugo",
+    "lastName": "Riscazul",
+    "email": "lector02@example.com",
+    "city": "Puerto Acanto",
+    "favoriteGenre": "Ciencia ficción",
+    "memberSince": "2025-06-20"
+  },
+  {
+    "id": "user-003",
+    "firstName": "Inés",
+    "lastName": "Nubesal",
+    "email": "lector03@example.com",
+    "city": "Villa Brezo",
+    "favoriteGenre": "Misterio",
+    "memberSince": "2025-07-14"
+  },
+  {
+    "id": "user-004",
+    "firstName": "Álex",
+    "lastName": "Monteluna",
+    "email": "lector04@example.com",
+    "city": "Loma del Junco",
+    "favoriteGenre": "Fantasía",
+    "memberSince": "2025-08-07"
+  },
+  {
+    "id": "user-005",
+    "firstName": "Mara",
+    "lastName": "Ventorreal",
+    "email": "lector05@example.com",
+    "city": "Costa Alondra",
+    "favoriteGenre": "Poesía",
+    "memberSince": "2025-08-31"
+  },
+  {
+    "id": "user-006",
+    "firstName": "Simón",
+    "lastName": "Olmared",
+    "email": "lector06@example.com",
+    "city": "Vado Níspero",
+    "favoriteGenre": "Aventura",
+    "memberSince": "2025-09-24"
+  },
+  {
+    "id": "user-007",
+    "firstName": "Noa",
+    "lastName": "Cielorraso",
+    "email": "lector07@example.com",
+    "city": "Isla del Azahar",
+    "favoriteGenre": "Cuentos",
+    "memberSince": "2026-12-10"
+  }
+]
