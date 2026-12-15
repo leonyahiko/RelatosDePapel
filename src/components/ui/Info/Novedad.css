@@ -20,13 +20,12 @@
 .ambiente {
     border-radius: 20px;
     background-color: var(--ambiente);
-    border: 2px solid var(--borde-ambiente);
 }
 
 .destacado {
     border-radius: 10px;
     background-color: var(--destacado);
-    border: 2px solid var(--borde-destacado);
+    border: 1px solid var(--borde-destacado);
     color: var(--bg-acent2, #5C4D1E);
     font-weight: 700;
     font-size: 12px;
@@ -34,8 +33,6 @@
 
 .discreto {
     border-radius: 8px;
-    background-color: var(--discreto);
-    border: 2px solid var(--borde-discreto);
 }
 
 .icono,

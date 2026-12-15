@@ -1,5 +1,5 @@
 import {Route,Routes } from "react-router-dom"
-import Home from "../pages/home/Home"
+import Landing from "../pages/landing/Landing"
 import Catalogo from "../pages/catalogo/Catalogo"
 import Login from "../pages/auth/Login/Login"
 import Checkout from "../pages/checkout/Checkout"
@@ -11,7 +11,7 @@ import Carrito from "../pages/carrito/Carrito"
 const AppRouter = () => {
   return (
       <Routes>
-        <Route path="/" element={<Home />} />
+        <Route path="/" element={<Landing />} />
         <Route path="/catalogo" element={<Catalogo />} />
         <Route path="/login" element={<Login />} />
         <Route path="/checkout" element={<Checkout />} />
