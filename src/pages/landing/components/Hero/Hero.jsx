@@ -7,8 +7,11 @@ import libros from "../../../../assets/images/imageLibrosPpal.png";
 import user1 from "../../../../assets/images/users/user1.webp";
 import user2 from "../../../../assets/images/users/user2.avif";
 import user3 from "../../../../assets/images/users/user3.jpg";
+import { useScrollReveal } from '../../../../hooks/useScrollReveal';
+
 
 const Hero = () => {
+  const { elementRef, isVisible } = useScrollReveal();
   //Define un useState para revisar que sea la versión movil
   const [isMobile, setIsMobile] = useState(() =>
     typeof window !== "undefined" ? window.innerWidth < 768 : false,
@@ -41,7 +44,7 @@ const Hero = () => {
   const stars = <div className="colorStar">★★★★★</div>;
 
   return (
-    <section id="hero">
+    <section id="hero" ref={elementRef} className={`reveal ${isVisible ? 'reveal--visible' : ''}`}>
       {/*---- Contenedor de botones e información del Hero ----*/}
       <div className="hero__content-hero">
         <Novedad

@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { Logo } from '../../ui/Logo/Logo';
 import { itemsMenu } from '../../../utils/itemsMenu';
-import { Search, ShoppingCartPlus, User } from "lucide-react";
+import { Search, ShoppingCartPlus, User } from 'lucide-react';
 import './Header.css';
 
  const Header = ({ cartCount = 0, isAuthenticated = false, language, onLanguageChange }) => {
@@ -12,11 +12,12 @@ import './Header.css';
   const [menuOpen, setMenuOpen] = useState(false);                    // Estado para el menú hamburguesa en móvil
   const navigate = useNavigate();                                    // Hook de React Router para navegar programáticamente
 
-  // Función para manejar la búsqueda rápida
+
+  // Función para manejar la búsqueda rápida hacia la vista principal
   const handleSearch = (e) => {
     e.preventDefault();
     if (searchTerm.trim()) {
-      navigate(`/catalogo?q=${encodeURIComponent(searchTerm.trim())}`);
+      navigate(`/principal?q=${encodeURIComponent(searchTerm.trim())}`);
     }
   };
 
@@ -54,7 +55,7 @@ import './Header.css';
         <form className="header__search" onSubmit={handleSearch}>
           <input
             type="text"
-            placeholder={lang === 'es' ? 'Buscar título, autor o género...' : 'Search title, author, genre...'}
+            placeholder={lang === 'es' ? 'Buscar título del libro...' : 'Search book title...'}
             value={searchTerm}
             onChange={(e) => setSearchTerm(e.target.value)}
             className="header__search-input"
@@ -76,7 +77,7 @@ import './Header.css';
             {lang.toUpperCase()}
           </button>
 
-          {/* Acceso de usuario (Obligatorio para compras) */}
+          {/* Acceso de usuario conectado a AuthContext */}
           <Link
             to={isAuthenticated ? '/perfil' : '/login'}
             className="header__action-link"

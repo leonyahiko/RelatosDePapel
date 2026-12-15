@@ -1,8 +1,28 @@
 import "./Catalogo.css"
-
+import books from "../../data/books.json"
+import BookCard from "./components/BookCard/BookCard"
+//Clase principal el codigo fué reorganizado por Chatgpt para separar el componente boookcard de Catalogo y me ayudó a terminar el estilo 
 const Catalogo = () => {
   return (
-    <div>Catalogo</div>
+    <section className="catalogo">
+
+      <div className="catalogo-header">
+        <h1>Catálogo de libros</h1>
+
+        <p>Encuentra tu próxima lectura</p>
+      </div>
+
+      <div className="catalogo-results">
+        <p>{books.length} libros encontrados</p>
+      </div>
+
+      <div className="catalogo-grid">
+        {books.map(book => (
+          <BookCard key={book.id} book={book} />
+        ))}
+      </div>
+
+    </section>
   )
 }
 

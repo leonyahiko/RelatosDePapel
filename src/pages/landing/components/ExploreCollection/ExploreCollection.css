@@ -24,8 +24,9 @@
 .explore-collection__container-generos
 {
     width: 100%;
-    display: flex;
-    flex-wrap: wrap;
+    display: grid;
+    grid-template-columns:repeat(2,1fr);
+    justify-items:center;
     justify-content: space-evenly;
     align-items: center;
     gap: 1rem;
@@ -46,7 +47,7 @@
     }
     .explore-collection__container-generos
 {
-
+    grid-template-columns:repeat(3,1fr);
     gap: 3rem;
 }
 }
@@ -60,4 +61,11 @@
     {
         grid-column: 1/13;
     }
+        .explore-collection__container-generos
+{
+    grid-template-columns:repeat(4,1fr);
+    justify-content: space-evenly;
+    align-items: center;
+    gap: 3rem;
+}
 }
