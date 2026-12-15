@@ -3,6 +3,7 @@ import Catalogo from "../pages/catalogo/Catalogo"
 import Login from "../pages/auth/Login/Login.jsx"
 import Checkout from "../pages/checkout/Checkout"
 import Registro from "../pages/auth/Registro/Registro"
+import Libro from "../pages/libro/Libro"
 import Carrito from "../pages/carrito/Carrito"
 import Landing from "../pages/landing/Landing"
 import Perfil from "../pages/perfil/Perfil.jsx";
@@ -14,7 +15,8 @@ const AppRouter = () => {
   return (
       <Routes>
         <Route path="/" element={<Landing />} /> {/* Vista de acceso a Landing */}
-        <Route path="/catalogo" element={<Catalogo />} />
+        <Route path="/catalogo" element={<Catalogo />} /> {/* Vista de acceso a catologo */}
+        <Route path="/libro/:id" element={<Libro />} />  {/* Vista de acceso a detalle del libro */}
         <Route path="/login" element={<Login />} /> {/* Vista de inicio de Sesión */}
         <Route path="/perfil" element={<PrivateRoute><Perfil /></PrivateRoute>}/>{/* Vista protegida de Perfil */}
         <Route path="/home" element={<Home />} /> {/* Vista principal */}
