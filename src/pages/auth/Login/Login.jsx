@@ -15,7 +15,7 @@ export const Login = () => {
   const location = useLocation();
 
   // Si venía de una ruta protegida (ej. /checkout), regresa allí; si no, va a /perfil
-  const destination = location.state?.from || '/perfil';
+  const destination = location.state?.from || '/catalogo';
 
   const handleSubmit = (e) => {
     e.preventDefault();
@@ -25,7 +25,7 @@ export const Login = () => {
       return;
     }
 
-    // Conectado al AuthContext de tu compañero (valida el email en users.json)
+    // Conectado al AuthContext (valida el email en users.json)
     const success = login(email);
     if (success) {
       setError('');
@@ -105,10 +105,10 @@ export const Login = () => {
         {/* Nota informativa para pruebas */}
         <div className="login-card__footer">
           <p className="login-card__hint">
-            * Ingresa con un correo registrado en <strong>users.json</strong> (ej. camila.restrepo@relatosdepapel.com).
+            * Ingresa con un correo registrado  (ej. camila.restrepo@relatosdepapel.com).
           </p>
-          <Link to="/principal" className="login-card__back-link">
-            Volver a explorar libros
+          <Link to="/" className="login-card__back-link">
+            Volver a inicio
           </Link>
         </div>
       </div>
