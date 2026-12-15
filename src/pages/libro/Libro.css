@@ -1,0 +1,133 @@
+/* Contenedor principal: portada + información */
+.libro {
+    display: flex;
+    gap: 40px;
+    align-items: flex-start;
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 32px 16px;
+}
+
+.libro-portada {
+    width: 260px;
+    max-width: 100%;
+    height: auto;
+    border-radius: 8px;
+    box-shadow: 0 4px 12px var(--bg-shadow);
+}
+
+/* Columna de la derecha */
+.libro-info {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.libro-genero {
+    align-self: flex-start;
+    background-color: var(--bg-btnSecond);
+    color: var(--color-textBtnSecond);
+    padding: 4px 12px;
+    border-radius: 999px;
+    font-size: 0.85rem;
+}
+
+.libro-titulo {
+    font-size: 2rem;
+    color: var(--bg-acent1);
+}
+
+.libro-autor {
+    font-size: 1.1rem;
+    color: var(--color-textSecond);
+}
+
+.libro-rating {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--color-textSecond);
+}
+
+.libro-precio {
+    font-size: 1.6rem;
+    font-weight: 700;
+    color: var(--color-textPpal);
+}
+
+/* Disponibilidad */
+.libro-stock {
+    color: #2E7D4F;
+    font-weight: 600;
+}
+
+.libro-stock.agotado {
+    color: #B42318;
+}
+
+/* Selector de cantidad */
+.libro-cantidad {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.libro-cantidad button {
+    width: 40px;
+    height: 40px;
+    border: 2px solid var(--bg-border);
+    border-radius: 8px;
+    background-color: var(--bg-second);
+    color: var(--color-textBtnSecond);
+    font-size: 1.2rem;
+    cursor: pointer;
+}
+
+.libro-cantidad span {
+    min-width: 24px;
+    text-align: center;
+    font-weight: 700;
+}
+
+/* Botón "Añadir al carrito" */
+.libro-info .button {
+    align-self: flex-start;
+}
+
+/* Botones desactivados */
+.libro-cantidad button:disabled,
+.libro-info .button:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+}
+
+/* Sinopsis */
+.libro-subtitulo {
+    font-size: 1.3rem;
+    color: var(--bg-acent1);
+    margin-top: 16px;
+}
+
+.libro-descripcion {
+    line-height: 1.6;
+    color: var(--color-textSecond);
+}
+
+.libro-no-encontrado {
+    text-align: center;
+    padding: 48px 16px;
+    color: var(--color-textSecond);
+}
+
+/* Celular: todo en columna */
+@media (max-width: 767px) {
+    .libro {
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .libro-info {
+        width: 100%;
+    }
+}

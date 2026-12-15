@@ -1,0 +1,30 @@
+.resena {
+    padding: 16px 0;
+    border-bottom: 1px solid var(--bg-border);
+}
+
+.resena-cabecera {
+    display: flex;
+    gap: 12px;
+    margin-bottom: 8px;
+}
+
+.resena-comentario {
+    margin-top: 8px;
+}
+.resenas {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 0 16px 48px;
+}
+
+.resenas-titulo {
+    font-size: 1.3rem;
+    color: var(--bg-acent1);
+    margin-bottom: 8px;
+}
+
+.resena-fecha {
+    font-size: 0.9rem;
+    color: var(--color-textSecond);
+}
