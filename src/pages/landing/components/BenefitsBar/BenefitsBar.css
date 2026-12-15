@@ -1,0 +1,46 @@
+.section-beneficios{
+    grid-column: 1/5;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.container-beneficios
+{
+    
+    width: 100%;
+    box-sizing: border-box;
+    padding: .7rem 1rem;
+    background-color: var(--bg-second);
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    flex-direction: row;
+    justify-content: space-evenly;
+    align-items: start;
+    border-top: 1px solid var(--bg-shadow);
+    border-bottom: 1px solid var(--bg-shadow);
+}
+
+
+
+/*------------------------------------------------- Versión tableta ------------------------------------------------------- */
+@media (min-width:768px)
+{
+    .section-beneficios
+{
+    grid-column: 1/9;
+}
+}
+
+
+
+/*------------------------------------------------- Versión laptop / escritorio ------------------------------------------------------- */
+
+@media (min-width:1024px)
+{
+    .section-beneficios{
+        grid-column: 1/13;
+        position: relative;
+    }
+}

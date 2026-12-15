@@ -1,0 +1,24 @@
+.libro-mes
+{
+    grid-column: 1/5;
+    width: 100%;
+    padding: .5rem .3rem;
+    box-sizing: border-box;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.libro-mes__container
+{
+    width: 90%;
+    padding: .7rem .4rem;
+    background-color: var(--bg-second);
+    border-radius: 5px;
+    box-shadow: 0 0 5px 5px var(--bg-shadow);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+}
