@@ -1,18 +1,23 @@
-import Header from "./components/layout/header/Header"
+import CartHeader from "./pages/carrito/components/CartHeader"
+import CartPanel from "./pages/carrito/components/CartPanel"
 import AppRouter from "./routes/AppRouter"
 import Main from "./components/layout/main/Main"
 import { PerfilCheckoutProviders } from "./pages/perfil/providers/PerfilCheckoutProviders"
 import "./App.css"
+import LanguageProvider from "./context/LanguageProvider"
 
 const App = () => {
   return (
     <PerfilCheckoutProviders>
+      <LanguageProvider>
       <div className="prueba">
-        <Header />
+        <CartHeader />
         <Main>
+          <CartPanel />
           <AppRouter />
         </Main>
       </div>
+      </LanguageProvider>
     </PerfilCheckoutProviders>
   )
 }

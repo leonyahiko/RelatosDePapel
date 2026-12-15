@@ -5,8 +5,9 @@ import { itemsMenu } from '../../../utils/itemsMenu';
 import { Search, ShoppingCartPlus, User } from "lucide-react";
 import './Header.css';
 
- const Header = ({ cartCount = 0, isAuthenticated = false }) => {
-  const [lang, setLang] = useState('es');                             // Estado para el idioma, por defecto español
+ const Header = ({ cartCount = 0, isAuthenticated = false, language, onLanguageChange }) => {
+  const [localLanguage, setLocalLanguage] = useState('es');
+  const lang = language ?? localLanguage;
   const [searchTerm, setSearchTerm] = useState('');                   // Estado para el término de búsqueda
   const [menuOpen, setMenuOpen] = useState(false);                    // Estado para el menú hamburguesa en móvil
   const navigate = useNavigate();                                    // Hook de React Router para navegar programáticamente
@@ -21,7 +22,9 @@ import './Header.css';
 
   // Función para alternar el idioma entre español e inglés
   const toggleLanguage = () => {
-    setLang((prev) => (prev === 'es' ? 'en' : 'es'));
+    const next = lang === 'es' ? 'en' : 'es';
+    setLocalLanguage(next);
+    onLanguageChange?.(next);
   };
 
   return (
@@ -55,9 +58,9 @@ import './Header.css';
             value={searchTerm}
             onChange={(e) => setSearchTerm(e.target.value)}
             className="header__search-input"
-            aria-label="Buscar libros"
+            aria-label={lang === 'es' ? 'Buscar libros' : 'Search books'}
           />
-          <button type="submit" className="header__search-btn" aria-label="Buscar">
+          <button type="submit" className="header__search-btn" aria-label={lang === 'es' ? 'Buscar' : 'Search'}>
             <Search size={16} className="header__colors" strokeWidth={3} />
           </button>
         </form>
@@ -68,7 +71,7 @@ import './Header.css';
           <button
             onClick={toggleLanguage}
             className="header__lang-btn"
-            title="Cambiar idioma"
+            title={lang === 'es' ? 'Switch to English' : 'Cambiar a español'}
           >
             {lang.toUpperCase()}
           </button>
@@ -77,13 +80,13 @@ import './Header.css';
           <Link
             to={isAuthenticated ? '/perfil' : '/login'}
             className="header__action-link"
-            title={isAuthenticated ? 'Mi Cuenta' : 'Iniciar Sesión'}
+            title={isAuthenticated ? (lang === 'es' ? 'Mi Cuenta' : 'My account') : (lang === 'es' ? 'Iniciar Sesión' : 'Sign in')}
           >
-            <User size={16} className="header__colors" strokeWidth={3} /> <span className="header__action-text">{isAuthenticated ? 'Cuenta' : 'Ingresar'}</span>
+            <User size={16} className="header__colors" strokeWidth={3} /> <span className="header__action-text">{isAuthenticated ? (lang === 'es' ? 'Cuenta' : 'Account') : (lang === 'es' ? 'Ingresar' : 'Sign in')}</span>
           </Link>
 
           {/* Carrito con contador en todo momento */}
-          <Link to="/carrito" className="header__cart" aria-label="Ver carrito">
+          <Link to="/carrito" className="header__cart" aria-label={lang === 'es' ? 'Ver carrito' : 'View cart'}>
             <ShoppingCartPlus size={16} className="header__colors" strokeWidth={3} />
             <span className="header__cart-badge">{cartCount}</span>
           </Link>
@@ -92,7 +95,7 @@ import './Header.css';
           <button
             className="header__hamburger"
             onClick={() => setMenuOpen(!menuOpen)}
-            aria-label="Abrir menú"
+            aria-label={lang === 'es' ? 'Abrir menú' : 'Open menu'}
           >
             ☰
           </button>
