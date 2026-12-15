@@ -1,9 +1,33 @@
+import { Link } from "react-router-dom"
+import { ArrowRight, BookOpen, Check } from "lucide-react"
+import { useCart } from "../../../checkout/context/CartContext"
+import useLanguage from "../../../../hooks/useLanguage"
 import "./CartSummary.css"
 
-const CartSummary = () => {
+export default function CartSummary() {
+  const { items, totalUnits, subtotal } = useCart()
+  const { t, countLabel, formatPrice } = useLanguage()
   return (
-    <div>CartSummary</div>
+    <section className="cart-summary" aria-label={t("summary")}>
+      <p className="cart-eyebrow">{t("ready")}</p>
+      <h2>{t("orderSummary")}</h2>
+      <dl className="cart-summary__breakdown">
+        <div><dt>{countLabel(totalUnits, "unit")} · {countLabel(items.length, "title")}</dt><dd>{formatPrice(subtotal)}</dd></div>
+      </dl>
+      <p className="cart-summary__total" aria-live="polite" aria-atomic="true">
+        <span>{t("total")} <small>EUR</small></span><strong>{formatPrice(subtotal)}</strong>
+      </p>
+      {totalUnits > 0 ? (
+        <Link className="cart-cta" to="/checkout">{t("toCheckout")} <span aria-hidden="true">→</span></Link>
+      ) : (
+        <button className="cart-cta" type="button" disabled>{t("toCheckout")} <span aria-hidden="true">→</span></button>
+      )}
+      <p className="cart-summary__note">{t("paymentNote")}</p>
+      <div className="cart-summary__benefits">
+        <p><Check size={17} aria-hidden="true" /><span>{t("stockBenefit")}</span></p>
+        <p><BookOpen size={17} aria-hidden="true" /><span>{t("bookBenefit")}</span></p>
+      </div>
+      <Link className="cart-summary__continue" to="/catalogo">{t("back")} <ArrowRight size={15} aria-hidden="true" /></Link>
+    </section>
   )
 }
-
-export default CartSummary
