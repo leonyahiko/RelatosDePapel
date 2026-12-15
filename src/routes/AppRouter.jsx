@@ -5,6 +5,9 @@ import Checkout from "../pages/checkout/Checkout"
 import Registro from "../pages/auth/Registro/Registro"
 import Carrito from "../pages/carrito/Carrito"
 import Landing from "../pages/landing/Landing"
+import Libro from "../pages/libro/Libro"
+import Perfil from "../pages/perfil/Perfil"
+import { PrivateRoute } from "../pages/perfil/components/PrivateRoute"
 
 const AppRouter = () => {
   return (
@@ -12,9 +15,11 @@ const AppRouter = () => {
         <Route path="/" element={<Landing />} />
         <Route path="/catalogo" element={<Catalogo />} />
         <Route path="/login" element={<Login />} />
-        <Route path="/checkout" element={<Checkout />} />
+        <Route path="/checkout" element={<PrivateRoute><Checkout /></PrivateRoute>} />
         <Route path="/registro" element={<Registro />} />
         <Route path="/carrito" element={<Carrito />} />
+        <Route path="/libro/:id" element={<Libro />} />
+        <Route path="/perfil" element={<PrivateRoute><Perfil /></PrivateRoute>} />
       </Routes>
   )}
 export default AppRouter
