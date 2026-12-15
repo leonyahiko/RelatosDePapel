@@ -1,0 +1,67 @@
+.catalogo {
+    width: 100%;
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: 32px 24px;
+}
+
+.catalogo-header {
+    margin-bottom: 28px;
+}
+
+.catalogo-header h1 {
+    font-size: 32px;
+    color: #172033;
+    margin-bottom: 8px;
+}
+
+.catalogo-header p {
+    color: #64748b;
+    font-size: 15px;
+}
+
+.catalogo-results {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+.catalogo-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 24px;
+}
+
+/* Tabletas */
+
+@media (max-width: 1024px) {
+    .catalogo-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 16px;
+    }
+}
+
+/* Móviles */
+
+@media (max-width: 768px) {
+    .catalogo {
+        padding: 20px 16px;
+    }
+
+    .catalogo-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+    }
+
+    .catalogo-header h1 {
+        font-size: 24px;
+    }
+}
+
+@media (max-width: 380px) {
+    .catalogo-grid {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}
+

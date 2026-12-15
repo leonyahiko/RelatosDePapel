@@ -1,0 +1,96 @@
+.book-card {
+    display: flex;
+    flex-direction: column;
+    background-color: #ffffff;
+    border: 1px solid #e2e5eb;
+    border-radius: 12px;
+    overflow: hidden;
+    min-width: 0;
+    transition: box-shadow 0.2s, transform 0.2s;
+}
+
+.book-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.08);
+}
+
+.book-card__cover {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background-color: #f4f5f7;
+    padding: 20px;
+}
+
+.book-card__cover img {
+    width: 100%;
+    max-width: 160px;
+    aspect-ratio: 2 / 3;
+    object-fit: contain;
+    border-radius: 4px;
+    box-shadow: 3px 5px 10px rgba(0, 0, 0, 0.15);
+}
+
+.book-card__content {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    gap: 8px;
+    padding: 16px;
+}
+
+.book-card__genre {
+    font-size: 12px;
+    color: #64748b;
+}
+
+.book-card__title {
+    font-size: 16px;
+    font-weight: 700;
+    color: #172033;
+}
+
+.book-card__author {
+    font-size: 14px;
+    color: #64748b;
+}
+
+.book-card__rating {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 6px;
+    font-size: 13px;
+}
+
+.book-card__price {
+    font-size: 20px;
+    font-weight: 700;
+    color: #1d2c59;
+    margin-top: auto;
+}
+
+.book-card__available {
+    font-size: 12px;
+    color: #15803d;
+}
+
+.book-card__unavailable {
+    font-size: 12px;
+    color: #b91c1c;
+}
+
+.book-card__button {
+    width: 100%;
+    padding: 10px;
+    border: none;
+    border-radius: 6px;
+    background-color: #1d2c59;
+    color: #ffffff;
+    font: inherit;
+    cursor: pointer;
+}
+
+.book-card__button:hover {
+    background-color: #304475;
+}
