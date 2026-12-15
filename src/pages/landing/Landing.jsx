@@ -4,6 +4,10 @@ import { GridSection } from "../../components/ui/GridSection/GridSection";
 import BenefitsBar from "./components/BenefitsBar/BenefitsBar";
 import { ExploreCollection } from "./components/ExploreCollection/ExploreCollection";
 import { BookOfTheMonth } from "./components/libroDelMes/BookOfTheMonth";
+import { Comunidad } from "./components/Comunidad/Comunidad";
+import PopularBooks from "./components/PopularBooks/PopularBooks";
+import AboutUs from "./components/AboutUs/AboutUs";
+//import Login from "../auth/Login/Login";
 
 const Landing = () => {
   return (
@@ -15,6 +19,9 @@ const Landing = () => {
         <BenefitsBar />
         <ExploreCollection />
         <BookOfTheMonth/>
+        <Comunidad />
+        <PopularBooks />
+        <AboutUs/>
       </GridSection>
     </section>
   );

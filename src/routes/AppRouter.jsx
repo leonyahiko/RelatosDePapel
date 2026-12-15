@@ -1,20 +1,29 @@
-import { Route, Routes } from "react-router-dom"
+import { Route, Routes, Navigate } from "react-router-dom"
 import Catalogo from "../pages/catalogo/Catalogo"
-import Login from "../pages/auth/Login/Login"
+import Login from "../pages/auth/Login/Login.jsx"
 import Checkout from "../pages/checkout/Checkout"
 import Registro from "../pages/auth/Registro/Registro"
 import Carrito from "../pages/carrito/Carrito"
 import Landing from "../pages/landing/Landing"
+import Perfil from "../pages/perfil/Perfil.jsx";
+import Home from "../pages/home/Home.jsx" 
+import { PrivateRoute } from "../pages/perfil/components/PrivateRoute"
+
 
 const AppRouter = () => {
   return (
       <Routes>
-        <Route path="/" element={<Landing />} />
+        <Route path="/" element={<Landing />} /> {/* Vista de acceso a Landing */}
         <Route path="/catalogo" element={<Catalogo />} />
-        <Route path="/login" element={<Login />} />
+        <Route path="/login" element={<Login />} /> {/* Vista de inicio de Sesión */}
+        <Route path="/perfil" element={<PrivateRoute><Perfil /></PrivateRoute>}/>{/* Vista protegida de Perfil */}
+        <Route path="/home" element={<Home />} /> {/* Vista principal */}
         <Route path="/checkout" element={<Checkout />} />
         <Route path="/registro" element={<Registro />} />
         <Route path="/carrito" element={<Carrito />} />
+
+        
+      <Route path="*" element={<Navigate to="/" replace />} />{/* Redirección por defecto */}
       </Routes>
   )}
 export default AppRouter

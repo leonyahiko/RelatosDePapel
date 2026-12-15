@@ -61,5 +61,14 @@
     "city": "Isla del Azahar",
     "favoriteGenre": "Cuentos",
     "memberSince": "2026-12-10"
+  },
+   {
+    "id": "user-008",
+    "firstName": "Cristian",
+    "lastName": "Cordoba",
+    "email": "leonyahiko@gmail.com",
+    "city": "Quibdó",
+    "favoriteGenre": "Drama",
+    "memberSince": "2026-04-13"
   }
 ]

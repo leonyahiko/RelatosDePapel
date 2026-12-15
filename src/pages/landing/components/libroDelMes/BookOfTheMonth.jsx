@@ -1,11 +1,13 @@
 import { Link } from 'react-router-dom';
 import { Star, ArrowRight } from 'lucide-react';
+import { useScrollReveal } from '../../../../hooks/useScrollReveal';
 import './BookOfTheMonth.css';
 import portada from "../../../../assets/images/fondos/TiempoSuspendido.jpg"
 
 export const BookOfTheMonth = ({ book }) => {
   // Datos por defecto basados en tu diseño (puedes pasarlos por props desde tu mock data)
 
+  const { elementRef, isVisible } = useScrollReveal();
   
   const featuredBook = book || {
     id: 1,
@@ -28,7 +30,7 @@ export const BookOfTheMonth = ({ book }) => {
   }).format(featuredBook.price);
 
   return (
-    <section className="botm" aria-labelledby="botm-title">
+    <section ref={elementRef} className={`botm reveal ${isVisible ? 'reveal--visible' : ''}`} aria-labelledby="botm-title">
       <div className="botm__card">
         {/* Etiqueta superior en móvil */}
         <span className="botm__badge botm__badge--mobile">

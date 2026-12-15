@@ -2,20 +2,24 @@ import { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { Logo } from '../../ui/Logo/Logo';
 import { itemsMenu } from '../../../utils/itemsMenu';
-import { Search, ShoppingCartPlus, User } from "lucide-react";
+import { Search, ShoppingCart, User } from 'lucide-react';
+import { useAuth } from '../../../pages/perfil/context/AuthContext';
 import './Header.css';
 
- const Header = ({ cartCount = 0, isAuthenticated = false }) => {
-  const [lang, setLang] = useState('es');                             // Estado para el idioma, por defecto español
-  const [searchTerm, setSearchTerm] = useState('');                   // Estado para el término de búsqueda
-  const [menuOpen, setMenuOpen] = useState(false);                    // Estado para el menú hamburguesa en móvil
-  const navigate = useNavigate();                                    // Hook de React Router para navegar programáticamente
+const Header = ({ cartCount = 0 }) => {
+  const [lang, setLang] = useState('es');
+  const [searchTerm, setSearchTerm] = useState('');
+  const [menuOpen, setMenuOpen] = useState(false);
 
-  // Función para manejar la búsqueda rápida
+  // Leemos la sesión real desde el contexto de tu compañero
+  const { user, isAuthenticated } = useAuth();
+  const navigate = useNavigate();
+
+  // Función para manejar la búsqueda rápida hacia la vista principal
   const handleSearch = (e) => {
     e.preventDefault();
     if (searchTerm.trim()) {
-      navigate(`/catalogo?q=${encodeURIComponent(searchTerm.trim())}`);
+      navigate(`/principal?q=${encodeURIComponent(searchTerm.trim())}`);
     }
   };
 
@@ -51,14 +55,14 @@ import './Header.css';
         <form className="header__search" onSubmit={handleSearch}>
           <input
             type="text"
-            placeholder={lang === 'es' ? 'Buscar título, autor o género...' : 'Search title, author, genre...'}
+            placeholder={lang === 'es' ? 'Buscar título del libro...' : 'Search book title...'}
             value={searchTerm}
             onChange={(e) => setSearchTerm(e.target.value)}
             className="header__search-input"
             aria-label="Buscar libros"
           />
           <button type="submit" className="header__search-btn" aria-label="Buscar">
-            <Search size={16} className="header__colors" strokeWidth={3} />
+            <Search size={16} className="header__colors" strokeWidth={2.5} />
           </button>
         </form>
 
@@ -73,18 +77,21 @@ import './Header.css';
             {lang.toUpperCase()}
           </button>
 
-          {/* Acceso de usuario (Obligatorio para compras) */}
+          {/* Acceso de usuario conectado a AuthContext */}
           <Link
             to={isAuthenticated ? '/perfil' : '/login'}
             className="header__action-link"
-            title={isAuthenticated ? 'Mi Cuenta' : 'Iniciar Sesión'}
+            title={isAuthenticated ? 'Mi Perfil' : 'Iniciar Sesión'}
           >
-            <User size={16} className="header__colors" strokeWidth={3} /> <span className="header__action-text">{isAuthenticated ? 'Cuenta' : 'Ingresar'}</span>
+            <User size={16} className="header__colors" strokeWidth={2.5} />
+            <span className="header__action-text">
+              {isAuthenticated ? user.firstName : (lang === 'es' ? 'Ingresar' : 'Login')}
+            </span>
           </Link>
 
           {/* Carrito con contador en todo momento */}
-          <Link to="/carrito" className="header__cart" aria-label="Ver carrito">
-            <ShoppingCartPlus size={16} className="header__colors" strokeWidth={3} />
+          <Link to="/checkout" className="header__cart" aria-label="Ver carrito">
+            <ShoppingCart size={18} className="header__colors" strokeWidth={2.5} />
             <span className="header__cart-badge">{cartCount}</span>
           </Link>
 
