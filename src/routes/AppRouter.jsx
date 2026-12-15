@@ -19,8 +19,8 @@ const AppRouter = () => {
         <Route path="/libro/:id" element={<Libro />} />  {/* Vista de acceso a detalle del libro */}
         <Route path="/login" element={<Login />} /> {/* Vista de inicio de Sesión */}
         <Route path="/perfil" element={<PrivateRoute><Perfil /></PrivateRoute>}/>{/* Vista protegida de Perfil */}
-        <Route path="/home" element={<Home />} /> {/* Vista principal */}
-        <Route path="/checkout" element={<Checkout />} />
+        <Route path="/home" element={<PrivateRoute><Home /></PrivateRoute>} /> {/* Vista principal */}
+        <Route path="/checkout" element={<PrivateRoute><Checkout /></PrivateRoute>} />
         <Route path="/registro" element={<Registro />} />
         <Route path="/carrito" element={<Carrito />} />
 
