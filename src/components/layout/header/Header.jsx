@@ -3,15 +3,16 @@ import { Link, useNavigate } from 'react-router-dom';
 import { Logo } from '../../ui/Logo/Logo';
 import { itemsMenu } from '../../../utils/itemsMenu';
 import { Search, ShoppingCartPlus, User } from 'lucide-react';
+import { useAuth } from '../../../pages/perfil/context/AuthContext';
 import './Header.css';
 
- const Header = ({ cartCount = 0, isAuthenticated = false, language, onLanguageChange }) => {
+ const Header = ({ cartCount = 0, language, onLanguageChange }) => {
   const [localLanguage, setLocalLanguage] = useState('es');
   const lang = language ?? localLanguage;
   const [searchTerm, setSearchTerm] = useState('');                   // Estado para el término de búsqueda
   const [menuOpen, setMenuOpen] = useState(false);                    // Estado para el menú hamburguesa en móvil
   const navigate = useNavigate();                                    // Hook de React Router para navegar programáticamente
-
+  const { user, isAuthenticated} = useAuth();
 
   // Función para manejar la búsqueda rápida hacia la vista principal
   const handleSearch = (e) => {
@@ -83,7 +84,7 @@ import './Header.css';
             className="header__action-link"
             title={isAuthenticated ? (lang === 'es' ? 'Mi Cuenta' : 'My account') : (lang === 'es' ? 'Iniciar Sesión' : 'Sign in')}
           >
-            <User size={16} className="header__colors" strokeWidth={3} /> <span className="header__action-text">{isAuthenticated ? (lang === 'es' ? 'Cuenta' : 'Account') : (lang === 'es' ? 'Ingresar' : 'Sign in')}</span>
+            <User size={16} className="header__colors" strokeWidth={3} /> <span className="header__action-text">{isAuthenticated && user?.firstName ? user.firstName : (lang === 'es' ? 'Ingresar' : 'Sign in')}</span>
           </Link>
 
           {/* Carrito con contador en todo momento */}
