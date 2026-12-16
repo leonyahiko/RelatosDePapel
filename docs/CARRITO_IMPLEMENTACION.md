@@ -28,13 +28,13 @@ Los únicos puntos de integración compartidos son:
 
 ## Validación
 
-`npm.cmd test`: 20 pruebas aprobadas. Incluyen stock, cantidades inválidas, totales, sincronización, persistencia, datos corruptos, StrictMode, idioma, protecciones, resumen/pago simulado existente y últimos cinco pedidos del perfil.
+`npm.cmd test`: 23 pruebas aprobadas. Incluyen stock, cantidades inválidas, totales, sincronización, persistencia, datos corruptos, StrictMode, idioma, protecciones, resumen/pago simulado existente y últimos cinco pedidos del perfil.
 
 `npm.cmd run build`: correcto después de integrar main.
 
 Lint de los archivos implementados: correcto. `npm.cmd run lint` conserva dos errores preexistentes de Fast Refresh en los contextos de checkout y autenticación. No se desactivaron reglas para ocultarlos.
 
-También se realizaron pruebas mediante Edge sin ventana en una sesión aislada: altas, edición, recarga, vaciado, catálogo, panel e idiomas; sin errores JavaScript ni desbordamientos horizontales a 320, 390, 768 y 1440 px. Se inspeccionaron capturas de escritorio, móvil, panel y estado vacío. Estas pruebas de navegador preceden a la integración de la última landing; tras integrar se repitieron las 20 pruebas y el build.
+También se realizaron pruebas mediante Edge sin ventana en una sesión aislada: altas, edición, recarga, vaciado, catálogo, panel e idiomas; sin errores JavaScript ni desbordamientos horizontales a 320, 390, 768 y 1440 px. Se inspeccionaron capturas de escritorio, móvil, panel y estado vacío. Estas pruebas de navegador preceden a la integración de la última landing; tras integrar se repitieron las 23 pruebas y el build.
 
 ## Uso local
 

@@ -56,9 +56,16 @@ El import aventuras.jpg frente a Aventuras.jpg detectado en la preparación dej�
 
 ## Resultado de las comprobaciones
 
-- 20 pruebas de integración aprobadas tras integrar main y restaurar las rutas.
+- 23 pruebas de integración aprobadas tras integrar main y restaurar las rutas.
 - Build de producción correcto.
 - Lint global: 2 errores preexistentes; lint del código nuevo/modificado correcto.
 - Git diff --check sin errores.
 - Pruebas headless ES/EN de interacción, recarga y dimensiones antes de la última integración; sin errores JavaScript.
 - Sin cambios directos en main, sin despliegue y sin fusión automática del PR.
+
+## Comprobaciones adicionales solicitadas
+
+Contrato de datos: los 36 libros cumplen los diez atributos y tienen IDs y portadas válidos. La integración con la interfaz de catálogo y la recepción dinámica desde otra fuente siguen pendientes.
+
+Cupones: no existe cupón funcional en checkout. LECTURA15 solo figura en la maqueta de docs/Camilo; la vista activa no aplica descuentos. Véase CONTRATO_LIBROS_Y_CUPONES.md para evidencia y criterios de integración.
+
