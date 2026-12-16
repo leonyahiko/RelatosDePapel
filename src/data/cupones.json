@@ -1,0 +1,62 @@
+[
+  {
+    "id": "coupon-001",
+    "code": "PAPEL5",
+    "discountPercentage": 5,
+    "active": true
+  },
+  {
+    "id": "coupon-002",
+    "code": "LECTOR10",
+    "discountPercentage": 10,
+    "active": true
+  },
+  {
+    "id": "coupon-003",
+    "code": "TRAMA15",
+    "discountPercentage": 15,
+    "active": true
+  },
+  {
+    "id": "coupon-004",
+    "code": "RELATOS20",
+    "discountPercentage": 20,
+    "active": true
+  },
+  {
+    "id": "coupon-005",
+    "code": "TINTA25",
+    "discountPercentage": 25,
+    "active": true
+  },
+  {
+    "id": "coupon-006",
+    "code": "NOVELA30",
+    "discountPercentage": 30,
+    "active": true
+  },
+  {
+    "id": "coupon-007",
+    "code": "CAPITULO35",
+    "discountPercentage": 35,
+    "active": true
+  },
+  {
+    "id": "coupon-008",
+    "code": "LIBRERIA40",
+    "discountPercentage": 40,
+    "active": true
+  },
+  {
+    "id": "coupon-009",
+    "code": "LETRAS45",
+    "discountPercentage": 45,
+    "active": true
+  },
+  {
+    "id": "coupon-010",
+    "code": "LIBRO50",
+    "discountPercentage": 50,
+    "active": true
+  }
+]
