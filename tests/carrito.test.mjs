@@ -1,4 +1,5 @@
 import assert from "node:assert/strict"
+import { readFileSync } from "node:fs"
 import { after, afterEach, before, beforeEach, test } from "node:test"
 import { JSDOM } from "jsdom"
 import React, { act } from "react"
@@ -6,6 +7,10 @@ import { MemoryRouter, useLocation } from "react-router-dom"
 import { createServer } from "vite"
 import { CART_STORAGE_KEY, readSavedCart } from "../src/pages/carrito/utils/cartStorage.js"
 import { cartMessages } from "../src/pages/carrito/utils/cartMessages.js"
+
+const bookCount = JSON.parse(
+  readFileSync(new URL("../src/data/books.json", import.meta.url), "utf8")
+).length
 
 let server, dom, root, container, App, CartProvider, useCart, Checkout, AuthProvider, useAuth, createRoot
 const h = React.createElement
@@ -370,7 +375,7 @@ test("perfil muestra los datos y exactamente los cinco pedidos más recientes", 
 
 test("catálogo real → detalle → carrito → login → checkout → pago simulado", async () => {
   await mount("/catalogo")
-  assert.equal(container.querySelectorAll(".book-card").length, 36)
+  assert.equal(container.querySelectorAll(".book-card").length, bookCount)
   assert.equal(button("Añadir al carrito"), undefined)
   await click(container.querySelector('.book-card a[href="/libro/book-001"]'))
   await click(button("Añadir al carrito"))
@@ -393,7 +398,7 @@ test("catálogo real → detalle → carrito → login → checkout → pago sim
   await click(container.querySelector(".checkout__pay-button"))
   assert.equal(alerts.length, 1)
   assert.equal(badge(), "0")
-  assert.equal(container.querySelectorAll(".book-card").length, 36)
+  assert.equal(container.querySelectorAll(".book-card").length, bookCount)
   assert.equal(window.localStorage.getItem(CART_STORAGE_KEY), "[]")
   const saved = JSON.parse(window.localStorage.getItem("relatos-de-papel:orders:v1"))
   assert.equal(saved.length, 1)

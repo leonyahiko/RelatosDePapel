@@ -1,8 +1,25 @@
 import assert from "node:assert/strict"
 import { test } from "node:test"
 import { evaluateCoupon } from "../src/pages/carrito/utils/couponRules.js"
+import { normalizeCouponEntry } from "../src/pages/carrito/utils/couponNormalize.js"
 
 const percentage = { code: "TEST15", type: "percentage", value: 15, active: true }
+
+test("discountPercentage del JSON del equipo se normaliza a reglas porcentuales", () => {
+  const normalized = normalizeCouponEntry({
+    id: "coupon-003",
+    code: "TRAMA15",
+    discountPercentage: 15,
+    active: true,
+  })
+  assert.ok(normalized)
+  assert.equal(normalized.type, "percentage")
+  assert.equal(normalized.value, 15)
+  const result = evaluateCoupon([normalized], "trama15", 10000)
+  assert.equal(result.status, "valid")
+  assert.equal(result.discountCents, 1500)
+  assert.equal(result.totalCents, 8500)
+})
 
 test("cupón porcentual normalizado y redondeo en céntimos", () => {
   const result = evaluateCoupon([percentage], " test15 ", 5325)
