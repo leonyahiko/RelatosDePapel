@@ -1,0 +1,303 @@
+/* =========================================
+   1. MÓVIL (Base < 768px) - Diseño apilado y centrado
+   ========================================= */
+.botm {
+  padding: 2rem 1rem;
+  background-color: #F4F5F7;
+  font-family: 'Inter', sans-serif;
+  grid-column: 1/5;
+}
+
+.botm__card {
+  max-width: 1100px;
+  margin: 0 auto;
+  background-color: #FFFFFF;
+  border: 1px solid #E2E8F0;
+  border-radius: 16px;
+  padding: 1.75rem 1.25rem;
+  box-shadow: 0 4px 20px rgba(26, 32, 44, 0.04);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+/* Badges */
+.botm__badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  background-color: #FDF4E7;
+  color: #B45309;
+  font-size: 0.8rem;
+  font-weight: 600;
+  padding: 0.35rem 0.85rem;
+  border-radius: 999px;
+}
+
+.botm__badge--mobile {
+  margin-bottom: 1.25rem;
+}
+
+.botm__badge--desktop {
+  display: none;
+}
+
+/* Portada y formato */
+.botm__media {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-bottom: 1.25rem;
+}
+
+.botm__cover-wrapper {
+  width: 170px;
+  border-radius: 8px;
+  overflow: hidden;
+  box-shadow: 0 12px 24px rgba(30, 46, 92, 0.18);
+  margin-bottom: 1rem;
+}
+
+.botm__cover {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.botm__format-pill {
+  background-color: #F4F5F7;
+  color: #5A6577;
+  font-size: 0.78rem;
+  font-weight: 500;
+  padding: 0.35rem 0.85rem;
+  border-radius: 999px;
+  border: 1px solid #E2E8F0;
+}
+
+/* Contenido textual */
+.botm__content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+}
+
+.botm__title {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-weight: 800;
+  font-size: 1.5rem;
+  letter-spacing: -0.025em;
+  color: #1A202C;
+  margin: 0 0 0.25rem 0;
+}
+
+.botm__author {
+  color: #5A6577;
+  font-size: 0.95rem;
+  margin: 0 0 0.75rem 0;
+}
+
+/* Estrellas */
+.botm__rating {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  margin-bottom: 1rem;
+}
+
+.botm__stars {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+}
+
+.botm__rating-score {
+  font-weight: 700;
+  font-size: 0.9rem;
+  color: #1A202C;
+}
+
+.botm__rating-count {
+  font-size: 0.85rem;
+  color: #5A6577;
+}
+
+/* Sinopsis */
+.botm__synopsis {
+  color: #5A6577;
+  font-size: 0.92rem;
+  line-height: 1.6;
+  margin: 0 0 1.25rem 0;
+  max-width: 540px;
+}
+
+/* Tags */
+.botm__tags {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.5rem;
+  margin-bottom: 1.25rem;
+}
+
+.botm__tag {
+  background-color: #E8EDF7;
+  color: #1E2E5C;
+  font-size: 0.78rem;
+  font-weight: 600;
+  padding: 0.3rem 0.75rem;
+  border-radius: 999px;
+}
+
+/* Precio */
+.botm__price-block {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-bottom: 1.5rem;
+}
+
+.botm__price {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-weight: 800;
+  font-size: 1.45rem;
+  color: #1A202C;
+}
+
+.botm__shipping {
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: #15803D;
+  margin-top: 0.15rem;
+}
+
+/* Botones (Ancho completo en móvil) */
+.botm__actions {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  width: 100%;
+}
+
+.botm__btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.85rem 1.5rem;
+  border-radius: 8px;
+  font-size: 0.95rem;
+  font-weight: 600;
+  text-decoration: none;
+  transition: all 0.2s ease;
+  cursor: pointer;
+}
+
+.botm__btn--primary {
+  background-color: #1E2E5C;
+  color: #FFFFFF;
+}
+
+.botm__btn--primary:hover {
+  background-color: #141F40;
+  box-shadow: 0 4px 12px rgba(30, 46, 92, 0.2);
+}
+
+.botm__btn--secondary {
+  background-color: #FFFFFF;
+  color: #1A202C;
+  border: 1px solid #E2E8F0;
+}
+
+.botm__btn--secondary:hover {
+  background-color: #E8EDF7;
+  color: #1E2E5C;
+  border-color: #CBD5E1;
+}
+
+/* =========================================
+   2. TABLET (768px - 1023px) - Dos columnas
+   ========================================= */
+@media (min-width: 768px) {
+  .botm {
+    padding: 3rem 2rem;
+    grid-column: 1/9;
+  }
+
+  .botm__card {
+    flex-direction: row;
+    align-items: center;
+    text-align: left;
+    padding: 2.5rem;
+    gap: 2.5rem;
+  }
+
+  .botm__badge--mobile {
+    display: none;
+  }
+
+  .botm__badge--desktop {
+    display: inline-flex;
+    margin-bottom: 0.85rem;
+  }
+
+  .botm__media {
+    margin-bottom: 0;
+    flex-shrink: 0;
+  }
+
+  .botm__cover-wrapper {
+    width: 210px;
+  }
+
+  .botm__content {
+    align-items: flex-start;
+  }
+
+  .botm__rating,
+  .botm__tags {
+    justify-content: flex-start;
+  }
+
+  .botm__price-block {
+    align-items: flex-start;
+  }
+
+  .botm__actions {
+    flex-direction: row;
+    width: auto;
+  }
+}
+
+/* =========================================
+   3. ESCRITORIO (>= 1024px) - Espaciado amplio
+   ========================================= */
+@media (min-width: 1024px) {
+
+  .botm {
+  grid-column: 1/13;
+}
+
+  .botm__card {
+    padding: 3.5rem 4rem;
+    gap: 4rem;
+  }
+
+  .botm__cover-wrapper {
+    width: 245px;
+  }
+
+  .botm__title {
+    font-size: 2rem;
+  }
+
+  .botm__synopsis {
+    font-size: 1rem;
+  }
+
+  .botm__price {
+    font-size: 1.65rem;
+  }
+}

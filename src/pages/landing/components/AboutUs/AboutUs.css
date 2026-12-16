@@ -1,0 +1,251 @@
+/* =========================================
+   1. MÓVIL (Base < 768px)
+   ========================================= */
+.about {
+  padding: 2.75rem 1rem;
+  background-color: #FFFFFF;
+  border-top: 1px solid #E2E8F0;
+  border-bottom: 1px solid #E2E8F0;
+  font-family: 'Inter', sans-serif;
+  grid-column: 1/5;
+}
+
+.about__container {
+  max-width: 1100px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 2.5rem;
+}
+
+.about__main {
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+}
+
+.about__story {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.about__eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  background-color: #E8EDF7;
+  color: #1E2E5C;
+  font-size: 0.78rem;
+  font-weight: 600;
+  padding: 0.35rem 0.85rem;
+  border-radius: 999px;
+  margin-bottom: 0.85rem;
+}
+
+.about__title {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-weight: 800;
+  font-size: 1.65rem;
+  letter-spacing: -0.025em;
+  line-height: 1.25;
+  color: #1A202C;
+  margin: 0 0 1rem 0;
+}
+
+.about__text {
+  font-size: 0.95rem;
+  line-height: 1.65;
+  color: #5A6577;
+  margin: 0 0 1rem 0;
+}
+
+.about__text strong {
+  color: #1A202C;
+  font-weight: 600;
+}
+
+.about__cta {
+  margin-top: 0.5rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  background-color: #1E2E5C;
+  color: #FFFFFF;
+  font-size: 0.92rem;
+  font-weight: 600;
+  padding: 0.75rem 1.35rem;
+  border-radius: 8px;
+  text-decoration: none;
+  transition: background-color 0.2s ease;
+}
+
+.about__cta:hover {
+  background-color: #141F40;
+}
+
+/* Tarjeta lateral de cita y estadísticas */
+.about__metrics-card {
+  background-color: #F4F5F7;
+  border: 1px solid #E2E8F0;
+  border-radius: 16px;
+  padding: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.about__quote-box {
+  background-color: #FFFFFF;
+  border-left: 4px solid #E58E26;
+  border-radius: 8px;
+  padding: 1.15rem 1.25rem;
+  box-shadow: 0 2px 10px rgba(26, 32, 44, 0.03);
+}
+
+.about__quote {
+  font-style: italic;
+  font-size: 0.92rem;
+  line-height: 1.55;
+  color: #1A202C;
+  margin: 0 0 0.5rem 0;
+}
+
+.about__quote-author {
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: #5A6577;
+}
+
+.about__stats-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.75rem;
+  text-align: center;
+}
+
+.about__stat-item {
+  background-color: #FFFFFF;
+  border: 1px solid #E2E8F0;
+  border-radius: 10px;
+  padding: 0.85rem 0.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+}
+
+.about__stat-value {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-weight: 800;
+  font-size: 1.1rem;
+  color: #1E2E5C;
+}
+
+.about__stat-label {
+  font-size: 0.74rem;
+  color: #5A6577;
+  line-height: 1.25;
+}
+
+/* Pilares inferiores */
+.about__pillars {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.25rem;
+}
+
+.about-pillar {
+  background-color: #F4F5F7;
+  border: 1px solid #E2E8F0;
+  border-radius: 12px;
+  padding: 1.35rem;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.about-pillar__icon {
+  width: 44px;
+  height: 44px;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 0.9rem;
+}
+
+.about-pillar__icon--blue {
+  background-color: #E8EDF7;
+  color: #1E2E5C;
+}
+
+.about-pillar__icon--amber {
+  background-color: #FDF4E7;
+  color: #E58E26;
+}
+
+.about-pillar__title {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-weight: 700;
+  font-size: 1.05rem;
+  color: #1A202C;
+  margin: 0 0 0.4rem 0;
+}
+
+.about-pillar__desc {
+  font-size: 0.88rem;
+  line-height: 1.55;
+  color: #5A6577;
+  margin: 0;
+}
+
+/* =========================================
+   2. TABLET (768px - 1023px)
+   ========================================= */
+@media (min-width: 768px) {
+  .about {
+    padding: 3.5rem 2rem;
+    grid-column: 1/9;
+  }
+
+  .about__title {
+    font-size: 1.9rem;
+  }
+
+  .about__stat-value {
+    font-size: 1.3rem;
+  }
+
+  .about__pillars {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+/* =========================================
+   3. ESCRITORIO (>= 1024px)
+   ========================================= */
+@media (min-width: 1024px) {
+  .about {
+    padding: 4.5rem 2rem;
+    grid-column: 1/13;
+  }
+
+  .about__main {
+    flex-direction: row;
+    align-items: center;
+    gap: 3.5rem;
+  }
+
+  .about__story {
+    flex: 1.15;
+  }
+
+  .about__metrics-card {
+    flex: 1;
+    padding: 2rem;
+  }
+
+  .about__title {
+    font-size: 2.1rem;
+  }
+}
