@@ -497,10 +497,13 @@
 @media (min-width: 768px) {
   .checkout__payment-options {
     grid-template-columns: repeat(3, minmax(0, 1fr));
+    align-items: stretch;
   }
 
   .checkout__payment-option {
     flex-wrap: wrap;
+    align-content: flex-start;
+    align-items: center;
     gap: 0.45rem;
   }
 

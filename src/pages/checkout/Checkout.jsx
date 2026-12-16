@@ -34,6 +34,11 @@ function Checkout() {
     if (items.length === 0 || submitting.current) {
       return
     }
+    setOrderError("")
+    if (!user?.id) {
+      setOrderError("orderSaveError")
+      return
+    }
     const currentCoupon = coupon.quote()
     if (currentCoupon.code && currentCoupon.status !== "valid") {
       setOrderError("couponRecheck")
@@ -41,7 +46,10 @@ function Checkout() {
     }
     submitting.current = true
     try {
-      saveOrder(user?.id, items, { discountCents: currentCoupon.discountCents, couponCode: currentCoupon.code })
+      saveOrder(user.id, items, {
+        discountCents: currentCoupon.discountCents,
+        couponCode: currentCoupon.code || null,
+      })
     } catch {
       submitting.current = false
       setOrderError("orderSaveError")
@@ -121,6 +129,7 @@ function Checkout() {
                 >
                   <span className="checkout__radio" />
                   <span className="checkout__payment-label">PayPal</span>
+                  <span className="checkout__payment-detail">Cuenta PayPal</span>
                   <span className="checkout__payment-symbol checkout__payment-symbol--paypal" aria-hidden="true">P</span>
                 </button>
                 <button
@@ -143,9 +152,9 @@ function Checkout() {
                       {paymentMethod === "card" &&
                         "Ingresa la información tal como aparece en tu tarjeta."}
                       {paymentMethod === "paypal" &&
-                        "Serás redirigido a PayPal para autorizar el pago (simulado en esta actividad)."}
+                        "Serás redirigido a PayPal para autorizar el pago."}
                       {paymentMethod === "pse" &&
-                        "Completarás la transferencia en la plataforma PSE (simulado en esta actividad)."}
+                        "Completarás la transferencia en la plataforma PSE."}
                     </p>
                   </div>
                   <span className="checkout__secure-mini" aria-label="Pago protegido">▣</span>
