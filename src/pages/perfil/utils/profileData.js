@@ -1,6 +1,7 @@
 import users from "../../../data/users.json"
 import orders from "../../../data/orders.json"
 import books from "../../../data/books.json"
+import { getLocalOrders } from "./orderRepository"
 
 /**
  * @param {string} email
@@ -15,10 +16,10 @@ export function findUserByEmail(email) {
  * @param {number} limit
  * @returns {typeof orders}
  */
-export function getOrdersForUser(userId, limit = 5) {
-  return orders
+export function getOrdersForUser(userId, limit = 5, localOrders = getLocalOrders()) {
+  return [...localOrders, ...orders]
     .filter((order) => order.userId === userId)
-    .sort((a, b) => b.date.localeCompare(a.date))
+    .sort((a, b) => (b.createdAt ?? b.date).localeCompare(a.createdAt ?? a.date))
     .slice(0, limit)
 }
 

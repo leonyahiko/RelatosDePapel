@@ -3,7 +3,6 @@ import { useCart } from "../../checkout/context/CartContext"
 import "../Carrito.css"
 import useLanguage from "../../../hooks/useLanguage"
 
-// Solo se monta en la vista de detalle. El proveedor sigue siendo el del grupo.
 export default function AddToCart({ book }) {
   const { items, addItem } = useCart()
   const { language, t } = useLanguage()
@@ -14,7 +13,6 @@ export default function AddToCart({ book }) {
 
   function handleAdd() {
     if (quantity < 1) return
-    // No usamos el retorno de addItem: la confirmación procede del estado React.
     addItem(book.id, quantity)
     setSelected(1)
   }

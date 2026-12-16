@@ -1,4 +1,4 @@
-import { useState } from "react"
+import { useRef, useState } from "react"
 import { Link, useNavigate } from "react-router-dom"
 import { useAuth } from "../perfil/context/AuthContext"
 import { useCart } from "./context/CartContext"
@@ -6,6 +6,10 @@ import { useCheckoutSummary } from "./hooks/useCheckoutSummary"
 import { formatMoney } from "./utils/money"
 import "../../components/ui/Button/Button.css"
 import "./Checkout.css"
+import { saveOrder } from "../perfil/utils/orderRepository"
+import useCoupon from "../carrito/hooks/useCoupon"
+import CouponEntry from "../carrito/components/CouponEntry"
+import useLanguage from "../../hooks/useLanguage"
 
 /** @typedef {'card' | 'paypal' | 'pse'} PaymentMethod */
 
@@ -20,13 +24,31 @@ function Checkout() {
   const { user } = useAuth()
   const { items, clearCart } = useCart()
   const { lines, totalUnits, subtotal, currency } = useCheckoutSummary(items)
+  const coupon = useCoupon()
+  const { t } = useLanguage()
+  const [orderError, setOrderError] = useState("")
+  const submitting = useRef(false)
   const [paymentMethod, setPaymentMethod] = useState(/** @type {PaymentMethod} */ ("card"))
 
   const handlePay = () => {
-    if (items.length === 0) {
+    if (items.length === 0 || submitting.current) {
       return
     }
-    window.alert("Tu pedido se ha realizado correctamente.")
+    const currentCoupon = coupon.quote()
+    if (currentCoupon.code && currentCoupon.status !== "valid") {
+      setOrderError("couponRecheck")
+      return
+    }
+    submitting.current = true
+    try {
+      saveOrder(user?.id, items, { discountCents: currentCoupon.discountCents, couponCode: currentCoupon.code })
+    } catch {
+      submitting.current = false
+      setOrderError("orderSaveError")
+      return
+    }
+    window.alert(t("orderSuccess"))
+    coupon.clearCoupon()
     clearCart()
     navigate("/catalogo")
   }
@@ -206,17 +228,20 @@ function Checkout() {
                 ))}
               </div>
 
+              <CouponEntry />
               <div className="checkout__totals">
                 <div className="checkout__total-line">
                   <span>Subtotal</span>
                   <span>{formatMoney(subtotal, currency)}</span>
                 </div>
+                {coupon.discountCents > 0 && <div className="checkout__total-line"><span>{t("discount")} ({coupon.code})</span><span>−{formatMoney(coupon.discountCents / 100, currency)}</span></div>}
                 <div className="checkout__total-line checkout__total-line--grand">
                   <strong>Total a pagar</strong>
-                  <strong>{formatMoney(subtotal, currency)}</strong>
+                  <strong>{formatMoney(coupon.totalCents / 100, currency)}</strong>
                 </div>
               </div>
 
+              {orderError && <p role="alert">{t(orderError)}</p>}
               <button
                 className="button btnPpal checkout__pay-button"
                 type="button"

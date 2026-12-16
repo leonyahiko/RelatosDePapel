@@ -1,6 +1,5 @@
 export const CART_STORAGE_KEY = "relatos-de-papel:cart:v1"
 
-// Solo se guardan identificadores y cantidades; precio y stock vienen del catálogo.
 export function readSavedCart(storage, findBook) {
   try {
     const saved = JSON.parse(storage.getItem(CART_STORAGE_KEY) ?? "[]")

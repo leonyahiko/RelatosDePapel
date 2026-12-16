@@ -1,64 +1,61 @@
 # Auditoría de la Actividad 1
 
-Revisión del 15 de diciembre de 2026 sobre la rama `feature/carrito-jair`, tras incorporar `origin/main` en `6486ed1`. Fuentes: enunciado DWFS_CHECKED_ACT_1.docx, requisitos expresos del usuario, código local y pruebas ejecutadas. Esta auditoría no certifica toda la actividad como terminada.
+Revisión del 15 de diciembre de 2026 sobre `feature/carrito-jair`, incorporando main hasta `594a6ff`. Fuentes: DWFS_CHECKED_ACT_1.docx, requisitos expresos del usuario, código actual y pruebas. Esta revisión sustituye los hallazgos anteriores que describían catálogo/login como marcadores: el equipo ya los implementó y fusionó el PR original del carrito (#3).
 
-## Carrito y requisitos acordados
+## Resultado comprobado
 
-| Requisito | Estado | Evidencia |
+**24 pruebas aprobadas y build correcto.** Incluyen el flujo real de componentes: catálogo → detalle → carrito → formulario de login → checkout protegido → alerta de compra → vaciado → catálogo. Se usaron datos locales y sesión simulada, sin cobro real.
+
+El carrito recibe los libros del catálogo actual: ambos usan books.json y el enlace /libro/{book.id}. Los 36 registros cumplen los diez campos acordados, tienen IDs únicos y portadas existentes. Una futura API o fuente dinámica aún debe integrarse en una fuente compartida; no basta pasar un objeto con ID desconocido.
+
+## Requisitos y estado
+
+| Requisito | Estado | Evidencia o pendiente |
 | --- | --- | --- |
-| Esquema id/title/author/genre/description/price/currency/stock/rating/image | Cumple | Reutiliza books.json sin cambiar los 36 registros. |
-| Añadir solo desde detalle | Cumple | AddToCart solo se monta en Libro; pruebas verifican ausencia de alta en catálogo. |
-| Visible en catálogo y detalle | Cumple | CartPanel desplegable en ambas rutas, con líneas, total y controles. |
-| Estado compartido y hook personalizado | Cumple | Context y useCart existentes; mismo contador, carrito y checkout. |
-| Cantidades y stock | Cumple en interfaz | Botones y entrada numérica; rechazo de cero, negativos, decimales, vacío y exceso. Validación al restaurar datos locales. |
-| Eliminar y vaciar | Cumple | Eliminación individual, vaciado con confirmación/cancelación y mensajes accesibles. |
-| Total EUR | Cumple | Cálculo en céntimos; caso 2 × 18,50 + 16,25 = 53,25. Formato según idioma sin convertir moneda. |
-| Continuar a checkout sin implementar pago | Cumple | Ruta existente protegida; no se vacía al navegar. Checkout deshabilitado con carrito vacío. |
-| Español e inglés | Cumple para carrito/encabezado | Selector compartido, persistencia de idioma, errores/confirmaciones/aria traducidos. Títulos y autores conservan su idioma original. |
-| Datos simulados | Cumple | Datos locales, sin backend ni peticiones comerciales. |
-| Adaptación móvil/escritorio | Comprobado | Pruebas headless y revisión visual; anchos 320/390/768/1440 sin desbordamiento horizontal. |
-| Guardar al recargar | Cumple como mejora adicional | localStorage con recuperación segura; pruebas de corrupción y StrictMode. |
-| Conservar trabajo ajeno | Cumple | Se integró main y se conserva Landing; no se reescribió catálogo, autenticación, perfil ni pago. |
+| Esquema id/title/author/genre/description/price/currency/stock/rating/image | Cumple | Tres pruebas validan tipos, campos, IDs y 36 portadas. |
+| Añadir exclusivamente desde detalle | Cumple | El catálogo enlaza a ficha; AddToCart solo aparece en Libro. |
+| Carrito visible en catálogo y detalle | Cumple | Panel desplegable con productos, cantidades, total y checkout. |
+| Context y hook personalizado | Cumple | CartProvider/useCart existentes; no hay carrito paralelo. |
+| Cantidades enteras, stock, eliminación y total EUR | Cumple en interfaz | Validación numérica, stock 0/1/máximo, eliminación/vaciado y céntimos. |
+| Navegar a checkout sin perder productos | Cumple | Prueba con formulario de login y retorno a checkout; contrato {bookId, quantity}. |
+| Español/inglés del carrito | Cumple | Encabezado, panel, botones, mensajes, errores, aria, géneros y formato EUR; idioma persistido. |
+| Idiomas de toda la aplicación | Pendiente | Catálogo, landing, login, detalle informativo, perfil, footer y checkout conservan textos en español. |
+| Persistencia al recargar | Cumple como mejora | localStorage; valida datos guardados, IDs y stock; no sincroniza pestañas/inventario remoto. |
+| Adaptación móvil/escritorio | Comprobada en versión del carrito | Revisión headless ES/EN a 320/390/768/1440, antes de últimas modificaciones globales del equipo. Repetir revisión visual final con footer/CSS global actuales. |
+| Datos simulados sin backend | Cumple | JSON locales; no se realizaron cobros ni se implementó backend. |
+| Mínimo 10 componentes funcionales JSX | Cumple por inspección | App, Header, Main, Logo, Landing, Hero, BookCard, Catalogo, Libro, Carrito, CartSummary, Checkout, Perfil, etc. |
+| useState/useEffect/useContext y custom hook usado | Cumple | Estado UI/carrito, efectos de idioma/persistencia y contextos. |
+| Mínimo 4 rutas | Cumple | Rutas para landing, catálogo, libro, login, perfil, home, checkout, registro y carrito; existe fallback a landing. |
+| React Router V6 del enunciado | Revisar con equipo | El proyecto utiliza V7.18.7; no se cambió la versión unilateralmente. |
+| Landing | Implementada | Se conservan las nuevas secciones del equipo. |
+| Catálogo con navegación a detalle | Cumple | 36 tarjetas BookCard y enlaces /libro/book-XXX; prueba integrada. |
+| Buscar por título | **Pendiente** | Header envía a /principal?q=..., ruta no registrada; Catalogo no lee q ni filtra books. |
+| Login y redirección a perfil | **Parcial** | Formulario y sesión funcionan. Retorna a la ruta protegida si existe state.from; acceso normal usa /catalogo, no /perfil como exige el enunciado. |
+| Checkout protegido y simulación | Cumple en prueba | PrivateRoute, resumen, alerta antes de vaciar y redirección a catálogo. |
+| Perfil protegido y 5 pedidos recientes | Cumple en prueba | Protección, perfil y cinco pedidos ordenados comprobados. |
+| Cupón de descuento | **Pendiente** | LECTURA15 solo está fijo en maqueta docs/Camilo. Checkout activo no aplica descuentos. No es mínimo explícito del enunciado leído; sí funcionalidad adicional a revisar según acuerdos del proyecto. |
+| Uso de IA para estilos/datos | Evidencia parcial | INFORME_IA.md y CARRITO_IMPLEMENTACION.md. Completar métricas reales y evidencia en vídeo. |
+| Despliegue público, TXT URL y vídeo/entrega | No verificado | No se verificaron despliegue, vídeo MP4 máximo 20 minutos, enlace OneDrive institucional ni paquete final sin node_modules. |
 
-## Requisitos globales del enunciado
+## Pendientes priorizados
 
-| Requisito | Estado | Hallazgo |
-| --- | --- | --- |
-| Mínimo 10 componentes funcionales con JSX | Cumple por inspección | Entre otros: App, Header, Main, Logo, Landing, Hero, BenefitsBar, ExploreCollection, CardCollection, Libro, Carrito y CartSummary. No se cuentan marcadores vacíos para justificar el mínimo. |
-| useState/useEffect/useContext | Cumple | Estado de carrito/UI, persistencia/idioma y consumo de contextos. |
-| Hook personalizado utilizado | Cumple | useCart, useLanguage y useProfileOrders. |
-| Mínimo 4 rutas | Cumple | 8 rutas registradas; algunas vistas aún están incompletas. |
-| React Router V6 mencionado en el enunciado | Revisar con el equipo | El repositorio declara React Router DOM 7.18.7. No se cambió la versión unilateralmente. |
-| Landing | Implementada, con enlaces pendientes | Se conserva la nueva Landing; véanse incidencias de navegación debajo. |
-| Login con formulario y redirección a perfil | Pendiente | Login.jsx solo renderiza un marcador. El contexto de sesión existe, pero falta conectar el formulario. |
-| Catálogo con búsqueda por título y enlaces a detalle | Pendiente | Catalogo.jsx es un marcador; Header navega con q pero no existe filtrado implementado en catálogo. |
-| Detalle de libro y alta al carrito | Cumple | Datos, reseñas, cantidad y alta conectada; ruta restaurada después de incorporar main. |
-| Checkout protegido, resumen y pago simulado | Componente comprobado; flujo desde login pendiente | Pruebas con sesión simulada verifican resumen y alerta antes de vaciar/redirigir a catálogo. No se implementó nuevo pago. |
-| Perfil protegido y últimos 5 pedidos | Componente comprobado; acceso desde login pendiente | Pruebas de protección y datos de perfil/lista ordenada de cinco pedidos. |
-| Uso de IA para estilos y datos | Evidencia parcial disponible | INFORME_IA.md para datos y CARRITO_IMPLEMENTACION.md para esta entrega. Completar evidencia de vídeo y métricas evaluadas por el equipo. |
-| Despliegue público y TXT con URL | No verificado | No se encontró URL de despliegue en README/docs revisados; no se desplegó ni se dio por cumplido. |
-| Vídeo MP4, máximo 20 minutos, enlace OneDrive institucional y entrega | Pendiente de evidencia | No se verificaron vídeo, enlace, equipo registrado ni paquete final sin node_modules. |
-| Traducción de toda la aplicación | Pendiente fuera del carrito | Landing, detalle informativo, perfil y checkout todavía contienen textos en español. El proveedor de idioma queda disponible para su integración. |
+1. **Búsqueda por título:** unificar ruta del buscador con /catalogo y aplicar filtro por título, incluidas búsqueda vacía y sin resultados. Footer también tiene enlaces a /principal que caen en el fallback.
+2. **Cupón funcional:** acordar código/reglas, entrada editable, aplicar/quitar, validación, mensajes ES/EN y recálculo en céntimos; pruebas de código inválido/vencido, cambios de cantidad y total no negativo. No implementar solo un texto «aplicado». Véase CONTRATO_LIBROS_Y_CUPONES.md.
+3. **Destino del login:** cumplir /perfil como destino normal; conservar retorno a /checkout cuando lo pide PrivateRoute. La contraseña actual solo comprueba longitud mínima y el contexto valida correo del mock: es una simulación de clase, no autenticación real.
+4. **Lint global:** dos errores previos react-refresh/only-export-components en checkout/context/CartContext.jsx:126 y perfil/context/AuthContext.jsx:42. Separar exportaciones con un cambio coordinado.
+5. **Internacionalización restante:** compartir LanguageProvider/useLanguage en las vistas del equipo; no se afirma traducción completa del sitio.
+6. **Revisar enlaces:** /principal en Header/footer no existe; LinkButton genérico sigue con destino #. Libro del mes ya usa /libro/{featuredBook.id}, por lo que el antiguo problema /libros/pedro-paramo queda resuelto. Las rutas de políticas del footer caen también en el fallback.
+7. **Fuente dinámica de libros:** cuando llegue API/catálogo remoto, unificar lookup y carga para detalle, carrito y checkout; reconciliar stock y precios. El catálogo local actual ya está conectado.
+8. **Contexto heredado:** addItem devuelve un booleano calculado dentro del actualizador React, no fiable como confirmación síncrona. El carrito nuevo confirma por estado. La UI valida cantidades, pero otros consumidores no deberían enviar cantidades arbitrarias al contexto sin validación.
+9. **Entrega:** confirmar V7/V6 con el equipo, completar revisión visual tras CSS/footer nuevos, probar despliegue, registrar prompts y métricas reales, grabar vídeo y preparar entrega.
 
-## Incidencias y próximos pasos
+No se implementaron cupones, búsqueda, autenticación real ni cambios de pago como parte de esta auditoría. Se conservaron los cambios ajenos.
 
-1. **Alta prioridad: completar catálogo y login.** Bloquean el recorrido de compra desde la interfaz, aunque carrito/checkout funcionen con datos y sesión simulados.
-2. **Revisar y fusionar el PR con los cambios del equipo.** Main en 6486ed1 había eliminado /libro/:id, /perfil y la protección de /checkout. Este PR restaura esas conexiones conservando Landing; las pruebas cubren la regresión.
-3. **Lint global pendiente:** react-refresh/only-export-components en checkout/context/CartContext.jsx:126 y perfil/context/AuthContext.jsx:42. Separar hooks/contextos de componentes mediante un cambio coordinado; no desactivar reglas.
-4. **Enlaces de landing:** LibroDelMes apunta a /libros/pedro-paramo, que no coincide con /libro/:id ni con IDs book-XXX. LinkButton sigue usando destino #. Revisar los enlaces y seleccionar un libro real del mock. No se modificó la landing.
-5. **Ruta desconocida:** existe NotFound.jsx pero falta una ruta comodín. No es un requisito mínimo explícito, sí una mejora de navegación.
-6. **Internacionalización del resto de vistas:** conectar useLanguage en los módulos correspondientes. El selector ahora comparte estado, pero no traduce automáticamente textos ajenos al carrito.
-7. **Contexto heredado:** addItem devuelve un booleano calculado dentro de un actualizador de React; no es una confirmación síncrona fiable. Esta implementación confirma por estado y no depende del retorno. El contexto tampoco valida por sí solo todas las cantidades arbitrarias; la UI y restauración nuevas sí las validan. Coordinar endurecimiento del contrato si otros módulos lo invocan.
-8. **Próxima validación del grupo:** ejecutar recorrido completo tras integrar login/catálogo, repetir build/lint y revisar despliegue público, idiomas y accesibilidad. No se afirma una certificación WCAG ni se han probado todos los navegadores.
-9. **Entrega académica:** confirmar adecuación V7/V6, recopilar prompts/resultados y métricas reales de IA, grabar vídeo, publicar en OneDrive institucional y preparar archivo comprimido sin node_modules.
+## Comandos y límites
 
-El import aventuras.jpg frente a Aventuras.jpg detectado en la preparación dejó de formar parte de la landing activa al integrar main; no se mantiene como bloqueo actual.
-
-## Resultado de las comprobaciones
-
-- 20 pruebas de integración aprobadas tras integrar main y restaurar las rutas.
-- Build de producción correcto.
-- Lint global: 2 errores preexistentes; lint del código nuevo/modificado correcto.
-- Git diff --check sin errores.
-- Pruebas headless ES/EN de interacción, recarga y dimensiones antes de la última integración; sin errores JavaScript.
-- Sin cambios directos en main, sin despliegue y sin fusión automática del PR.
+- npm.cmd test: 24 pruebas aprobadas, con detector de errores inesperados del DOM.
+- npm.cmd run build: correcto sobre la integración actual.
+- npm.cmd run lint: dos errores preexistentes.
+- git diff --check: sin errores en el resultado final.
+- No se declara certificación WCAG ni validación en todos los navegadores.
+- No se fusiona el nuevo PR de auditoría ni se despliega automáticamente.
