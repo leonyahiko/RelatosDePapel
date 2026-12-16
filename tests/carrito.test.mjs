@@ -24,6 +24,10 @@ before(async () => {
   server = await createServer({ server: { middlewareMode: true, hmr: false }, appType: "custom" })
   App = (await server.ssrLoadModule("/src/App.jsx")).default
   ;({ CartProvider, useCart } = await server.ssrLoadModule("/src/pages/checkout/context/CartContext.jsx"))
+  const BaseCartProvider = CartProvider
+  const CouponProvider = (await server.ssrLoadModule("/src/pages/carrito/context/CouponProvider.jsx")).default
+  const LanguageProvider = (await server.ssrLoadModule("/src/context/LanguageProvider.jsx")).default
+  CartProvider = ({ children, coupons }) => h(BaseCartProvider, null, h(CouponProvider, { coupons }, h(LanguageProvider, null, children)))
   ;({ AuthProvider, useAuth } = await server.ssrLoadModule("/src/pages/perfil/context/AuthContext.jsx"))
   Checkout = (await server.ssrLoadModule("/src/pages/checkout/Checkout.jsx")).default
 })
@@ -391,4 +395,86 @@ test("catálogo real → detalle → carrito → login → checkout → pago sim
   assert.equal(badge(), "0")
   assert.equal(container.querySelectorAll(".book-card").length, 36)
   assert.equal(window.localStorage.getItem(CART_STORAGE_KEY), "[]")
+  const saved = JSON.parse(window.localStorage.getItem("relatos-de-papel:orders:v1"))
+  assert.equal(saved.length, 1)
+  assert.equal(saved[0].userId, "user-001")
+  await click(link("/perfil"))
+  assert.match(container.querySelector(".perfil__pedido").textContent, new RegExp(saved[0].id))
+  assert.match(container.querySelector(".perfil__pedido").textContent, /18,50/)
+})
+
+test("pedidos nuevos se conservan, se mezclan con mocks y se separan por usuario", async () => {
+  const { saveOrder, getLocalOrders } = await server.ssrLoadModule("/src/pages/perfil/utils/orderRepository.js")
+  const { getOrdersForUser } = await server.ssrLoadModule("/src/pages/perfil/utils/profileData.js")
+  const order = saveOrder("user-001", [{ bookId: "book-001", quantity: 2 }])
+  assert.equal(order.subtotal, 37)
+  assert.equal(order.total, 37)
+  assert.equal(order.items[0].title, "El jardín de los recuerdos")
+  assert.equal(getOrdersForUser("user-001")[0].id, order.id)
+  assert.equal(getOrdersForUser("user-001").length, 5)
+  assert.equal(getOrdersForUser("user-002").some((item) => item.id === order.id), false)
+  const raw = window.localStorage.getItem("relatos-de-papel:orders:v1")
+  window.localStorage.removeItem("relatos-de-papel:orders:v1")
+  assert.equal(getLocalOrders().length, 0)
+  window.localStorage.setItem("relatos-de-papel:orders:v1", raw)
+  assert.equal(getLocalOrders()[0].id, order.id)
+  assert.equal(Object.hasOwn(order, "password"), false)
+  assert.equal(Object.hasOwn(order, "cardNumber"), false)
+  assert.throws(() => saveOrder("unknown", [{ bookId: "book-001", quantity: 1 }]))
+  assert.throws(() => saveOrder("user-001", [{ bookId: "book-001", quantity: 13 }]))
+})
+
+test("error al guardar un pedido conserva carrito y no anuncia pago correcto", async () => {
+  let cart, auth
+  function Probe() { cart = useCart(); auth = useAuth(); return h(Checkout) }
+  root = createRoot(container)
+  await act(() => root.render(h(MemoryRouter, null, h(AuthProvider, null, h(CartProvider, null, h(Probe))))))
+  await act(() => { auth.login("lector01@example.com"); cart.addItem("book-001", 1) })
+  const original = window.Storage.prototype.setItem
+  const alerts = []
+  window.alert = (message) => alerts.push(message)
+  window.Storage.prototype.setItem = function (key, value) {
+    if (key === "relatos-de-papel:orders:v1") throw new Error("Quota")
+    return original.call(this, key, value)
+  }
+  try {
+    await click(container.querySelector(".checkout__pay-button"))
+    assert.equal(cart.totalUnits, 1)
+    assert.equal(alerts.length, 0)
+    assert.match(container.querySelector('[role="alert"]').textContent, /No pudimos guardar/)
+  } finally { window.Storage.prototype.setItem = original }
+})
+
+test("cupón compartido, recálculo, eliminación y pedido con descuento sin duplicados", async () => {
+  let cart, auth
+  function Probe() { cart = useCart(); auth = useAuth(); return h(Checkout) }
+  root = createRoot(container)
+  const coupons = [{ code: "TEST15", type: "percentage", value: 15, active: true, minSubtotal: 30 }]
+  await act(() => root.render(h(MemoryRouter, null, h(AuthProvider, null, h(CartProvider, { coupons }, h(Probe))))))
+  await act(() => { auth.login("lector01@example.com"); cart.addItem("book-001", 2); cart.addItem("book-002", 1) })
+  async function apply() {
+    const input = container.querySelector(".cart-coupon input")
+    await act(() => {
+      Object.getOwnPropertyDescriptor(window.HTMLInputElement.prototype, "value").set.call(input, " test15 ")
+      input.dispatchEvent(new window.Event("input", { bubbles: true }))
+    })
+    await click(container.querySelector('.cart-coupon button[type="submit"]'))
+  }
+  await apply()
+  assert.match(container.querySelector(".checkout__total-line--grand").textContent, /45,26/)
+  await click(button("Quitar cupón"))
+  assert.match(container.querySelector(".checkout__total-line--grand").textContent, /53,25/)
+  await apply()
+  await act(() => cart.updateQuantity("book-001", 1))
+  assert.match(container.querySelector(".checkout__total-line--grand").textContent, /29,54/)
+  await act(() => cart.updateQuantity("book-001", 2))
+  const pay = container.querySelector(".checkout__pay-button")
+  window.alert = () => {}
+  await act(() => { pay.click(); pay.click() })
+  const orders = JSON.parse(window.localStorage.getItem("relatos-de-papel:orders:v1"))
+  assert.equal(orders.length, 1)
+  assert.equal(orders[0].couponCode, "TEST15")
+  assert.equal(orders[0].discount, 7.99)
+  assert.equal(orders[0].total, 45.26)
+  assert.equal(cart.totalUnits, 0)
 })

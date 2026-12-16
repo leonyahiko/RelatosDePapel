@@ -4,9 +4,11 @@ import { useCart } from "../checkout/context/CartContext"
 import useLanguage from "../../hooks/useLanguage"
 import CartContents from "./components/CartContents"
 import "./Carrito.css"
+import useCoupon from "./hooks/useCoupon"
 
 export default function Carrito() {
-  const { totalUnits, subtotal } = useCart()
+  const { totalUnits } = useCart()
+  const { totalCents } = useCoupon()
   const { language, t, countLabel, formatPrice } = useLanguage()
   return (
     <section className="cart cart-page" lang={language} aria-labelledby="cart-title">
@@ -29,7 +31,7 @@ export default function Carrito() {
       <div className="cart-footer-note"><Check size={16} aria-hidden="true" /><span>{t("reviewNote")}</span></div>
       {totalUnits > 0 && (
         <div className="cart-mobile-bar" aria-label={t("continuePurchase")}>
-          <div><span>{countLabel(totalUnits, "unit")} · {t("totalEUR")}</span><strong>{formatPrice(subtotal)}</strong></div>
+          <div><span>{countLabel(totalUnits, "unit")} · {t("totalEUR")}</span><strong>{formatPrice(totalCents / 100)}</strong></div>
           <Link className="cart-cta" to="/checkout">{t("continue")} <span aria-hidden="true">→</span></Link>
         </div>
       )}
