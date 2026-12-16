@@ -1,6 +1,6 @@
 # Carrito de compras
 
-Implementación en `feature/carrito-jair`, integrada con `origin/main` en `6486ed1`. La nueva landing del equipo se conserva. El PR debe revisarse antes de fusionar; no se ha desplegado el proyecto.
+Implementación en `feature/carrito-jair`, integrada con `origin/main` en `594a6ff`. La nueva landing del equipo se conserva. El PR debe revisarse antes de fusionar; no se ha desplegado el proyecto.
 
 ## Funciones
 
@@ -28,13 +28,13 @@ Los únicos puntos de integración compartidos son:
 
 ## Validación
 
-`npm.cmd test`: 23 pruebas aprobadas. Incluyen stock, cantidades inválidas, totales, sincronización, persistencia, datos corruptos, StrictMode, idioma, protecciones, resumen/pago simulado existente y últimos cinco pedidos del perfil.
+`npm.cmd test`: 24 pruebas aprobadas. Incluyen stock, cantidades inválidas, totales, sincronización, persistencia, datos corruptos, StrictMode, idioma, protecciones, resumen/pago simulado existente y últimos cinco pedidos del perfil.
 
 `npm.cmd run build`: correcto después de integrar main.
 
 Lint de los archivos implementados: correcto. `npm.cmd run lint` conserva dos errores preexistentes de Fast Refresh en los contextos de checkout y autenticación. No se desactivaron reglas para ocultarlos.
 
-También se realizaron pruebas mediante Edge sin ventana en una sesión aislada: altas, edición, recarga, vaciado, catálogo, panel e idiomas; sin errores JavaScript ni desbordamientos horizontales a 320, 390, 768 y 1440 px. Se inspeccionaron capturas de escritorio, móvil, panel y estado vacío. Estas pruebas de navegador preceden a la integración de la última landing; tras integrar se repitieron las 23 pruebas y el build.
+También se realizaron pruebas mediante Edge sin ventana en una sesión aislada: altas, edición, recarga, vaciado, catálogo, panel e idiomas; sin errores JavaScript ni desbordamientos horizontales a 320, 390, 768 y 1440 px. Se inspeccionaron capturas de escritorio, móvil, panel y estado vacío. Estas pruebas de navegador preceden a la integración de la última landing; tras integrar se repitieron las 24 pruebas y el build.
 
 ## Uso local
 
@@ -43,7 +43,7 @@ Abrir la raíz del repositorio en Visual Studio Code:
 npm.cmd ci
 npm.cmd run dev
 ```
-Abrir el puerto que muestre Vite. Para probar el carrito mientras catálogo está pendiente: `/libro/book-001`, `/libro/book-002` (stock 1) y `/libro/book-005` (agotado). Para las pruebas: `npm.cmd test`.
+Abrir el puerto que muestre Vite. Catálogo y login del equipo ya están integrados. Para pruebas de casos de stock: `/libro/book-001`, `/libro/book-002` (stock 1) y `/libro/book-005` (agotado). Para las pruebas: `npm.cmd test`.
 
 Si Vite informa de otro proceso, utilizar la instancia ya abierta o detenerla con Ctrl+C en su terminal antes de iniciar otra.
 
@@ -54,3 +54,7 @@ Referencia funcional: [gestión de la bolsa de Adidas](https://www.adidas.co.uk/
 Se utilizó ChatGPT/Codex para implementar React/CSS y pruebas. Prompts de esta entrega: implementar exclusivamente carrito con stock, Context, EUR y checkout existente; mejorar disposición tomando Adidas como inspiración; integrar español/inglés y auditar requisitos. Conservar esta conversación para la vídeo-memoria. Los porcentajes de aceptación y ahorro de tiempo deben valorarse por el equipo; no se inventaron métricas.
 
 Consultar `AUDITORIA_ACTIVIDAD_1.md` para los pendientes.
+
+## Actualización tras integración del equipo
+
+El PR original #3 ya está fusionado en main. La auditoría actual incorpora catálogo y login reales y prueba el recorrido completo con 24 casos. La fuente local de libros está conectada; quedan búsqueda por título, destino normal de login, cupones y otros pendientes descritos en la auditoría actual.

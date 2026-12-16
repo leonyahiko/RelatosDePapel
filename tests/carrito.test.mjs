@@ -9,11 +9,15 @@ import { cartMessages } from "../src/pages/carrito/utils/cartMessages.js"
 
 let server, dom, root, container, App, CartProvider, useCart, Checkout, AuthProvider, useAuth, createRoot
 const h = React.createElement
+const originalFormData = globalThis.FormData
+let runtimeErrors = []
 
 before(async () => {
   dom = new JSDOM('<!doctype html><html><body><div id="root"></div></body></html>', { url: "http://localhost/" })
   globalThis.window = dom.window
   globalThis.document = dom.window.document
+  globalThis.FormData = dom.window.FormData
+  dom.window.addEventListener("error", (event) => runtimeErrors.push(event.error))
   globalThis.IS_REACT_ACT_ENVIRONMENT = true
   ;({ createRoot } = await import("react-dom/client"))
   container = document.getElementById("root")
@@ -24,11 +28,12 @@ before(async () => {
   Checkout = (await server.ssrLoadModule("/src/pages/checkout/Checkout.jsx")).default
 })
 
-beforeEach(() => window.localStorage.clear())
+beforeEach(() => { window.localStorage.clear(); runtimeErrors = [] })
 
 afterEach(async () => {
   if (root) await act(() => root.unmount())
   root = null
+  assert.deepEqual(runtimeErrors, [], "Sin errores de ejecución en el DOM")
 })
 
 after(async () => {
@@ -36,6 +41,7 @@ after(async () => {
   dom?.window.close()
   delete globalThis.window
   delete globalThis.document
+  globalThis.FormData = originalFormData
   delete globalThis.IS_REACT_ACT_ENVIRONMENT
 })
 
@@ -134,7 +140,7 @@ test("checkout usa la protección existente y no vacía el carrito al navegar", 
   await mount("/libro/book-001")
   await click(button("Añadir al carrito"))
   await click(link("/checkout"))
-  assert.match(container.textContent, /Login/)
+  assert.ok(container.querySelector(".login-form"))
   assert.equal(badge(), "1")
   assert.equal(container.querySelector(".cart-panel"), null)
   await click(link("/carrito"))
@@ -320,7 +326,7 @@ test("errores de cantidad se traducen incluso después de mostrarse", async () =
 
 test("perfil conserva la protección de acceso sin sesión", async () => {
   await mount("/perfil")
-  assert.match(container.textContent, /Login/)
+  assert.ok(container.querySelector(".login-form"))
   assert.equal(container.querySelector(".perfil"), null)
 })
 
@@ -356,4 +362,33 @@ test("perfil muestra los datos y exactamente los cinco pedidos más recientes", 
   assert.match(container.textContent, /lector01@example.com/)
   assert.equal(container.querySelectorAll(".perfil__pedido").length, 5)
   assert.deepEqual(getOrdersForUser("user-001").map((order) => order.id), ["order-031", "order-026", "order-020", "order-016", "order-011"])
+})
+
+test("catálogo real → detalle → carrito → login → checkout → pago simulado", async () => {
+  await mount("/catalogo")
+  assert.equal(container.querySelectorAll(".book-card").length, 36)
+  assert.equal(button("Añadir al carrito"), undefined)
+  await click(container.querySelector('.book-card a[href="/libro/book-001"]'))
+  await click(button("Añadir al carrito"))
+  await click(link("/carrito"))
+  assert.match(container.querySelector(".cart-summary__total").textContent, /18,50/)
+  await click(link("/checkout"))
+  assert.ok(container.querySelector(".login-form"))
+  for (const [id, value] of [["email", "lector01@example.com"], ["password", "demo"]]) {
+    const input = container.querySelector(`#${id}`)
+    await act(() => {
+      Object.getOwnPropertyDescriptor(window.HTMLInputElement.prototype, "value").set.call(input, value)
+      input.dispatchEvent(new window.Event("input", { bubbles: true }))
+    })
+  }
+  await click(container.querySelector(".login-form__submit"))
+  assert.ok(container.querySelector(".checkout"))
+  assert.equal(badge(), "1")
+  const alerts = []
+  window.alert = (message) => alerts.push(message)
+  await click(container.querySelector(".checkout__pay-button"))
+  assert.equal(alerts.length, 1)
+  assert.equal(badge(), "0")
+  assert.equal(container.querySelectorAll(".book-card").length, 36)
+  assert.equal(window.localStorage.getItem(CART_STORAGE_KEY), "[]")
 })

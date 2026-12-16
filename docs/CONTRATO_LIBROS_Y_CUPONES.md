@@ -23,7 +23,7 @@ Los campos adicionales no son necesarios para el carrito y no se descartan del a
 
 La vista de detalle ya recibe el objeto completo desde books.json y lo pasa a `AddToCart({ book })`. La acción del contexto es **addItem(book.id, quantity)**, no addItem(book). El carrito y checkout resuelven ese ID mediante `src/pages/checkout/utils/bookLookup.js`, que lee el mismo JSON.
 
-Esto está preparado para integrar el catálogo cuando este use la misma fuente y enlace a `/libro/{book.id}`. El catálogo no debe añadir directamente: el requisito exige hacerlo desde detalle. La interfaz del catálogo todavía está vacía; por eso el recorrido completo no está conectado.
+El catálogo actual ya usa la misma fuente y enlaza a `/libro/{book.id}`. No añade directamente: el requisito exige hacerlo desde detalle. La integración local catálogo → detalle → carrito → login → checkout está comprobada mediante una prueba del recorrido completo sobre main 594a6ff.
 
 **Limitación explícita:** no hay un contrato de entrada dinámica de objetos desde una API o un catálogo con otra colección en memoria. Un ID desconocido para books.json no se añade, y cambiar solo el objeto pasado a AddToCart no actualiza el precio/stock que conoce checkout. No se presenta la integración dinámica como terminada.
 
