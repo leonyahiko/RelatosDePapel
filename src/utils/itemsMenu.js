@@ -3,12 +3,12 @@ export const itemsMenu = {
     { id: 1, label: 'Inicio', path: '/' },
     { id: 2, label: 'Catálogo', path: '/catalogo' },
     { id: 3, label: 'Novedades', path: '/novedades' },
-    { id: 4, label: 'E-books', path: '/catalogo?formato=digital' },
+    { id: 4, label: 'Contactanos', path: '/nosotros' },
   ],
   en: [
     { id: 1, label: 'Home', path: '/' },
     { id: 2, label: 'Catalog', path: '/catalogo' },
     { id: 3, label: 'New Releases', path: '/catalogo?filtro=novedades' },
-    { id: 4, label: 'E-books', path: '/catalogo?formato=digital' },
+    { id: 4, label: 'Contact', path: '/nosotros' },
   ],
 };

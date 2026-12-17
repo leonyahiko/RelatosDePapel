@@ -45,7 +45,7 @@ export const Footer = () => {
             <ul className="footer__list">
               <li><Link to="/">Inicio (Landing)</Link></li>
               <li><Link to="/catalogo">Catálogo Principal</Link></li>
-              <li><Link to="/principal?formato=digital">Libros Digitales (E-books)</Link></li>
+              <li><Link to="/nosotros">Contáctanos </Link></li>
               <li><Link to="/novedades">Novedades</Link></li>
             </ul>
           </div>

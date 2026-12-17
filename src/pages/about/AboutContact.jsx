@@ -156,7 +156,7 @@ export function AboutContact() {
                 </div>
                 <div>
                   <span className="contact-info__label">Ubicación principal</span>
-                  <span className="contact-info__value">Quibdó, Chocó — Envíos a todo el país</span>
+                  <span className="contact-info__value">Bogotá, Colombia — Envíos a nivel nacional e internacional</span>
                 </div>
               </li>
 

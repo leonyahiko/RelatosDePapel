@@ -11,6 +11,9 @@ import Home from "../pages/home/Home.jsx"
 import { PrivateRoute } from "../pages/perfil/components/PrivateRoute"
 import Novedades from "../pages/novedades/Novedades.jsx"
 import AboutContact from "../pages/about/AboutContact";
+import TermsAndConditions from "../pages/legal/TermsAndConditions";
+import PrivacyPolicy from "../pages/legal/PrivacyPolicy";
+import ShippingPolicy from "../pages/legal/ShippingPolicy";
 
 
 const AppRouter = () => {
@@ -27,6 +30,9 @@ const AppRouter = () => {
         <Route path="/carrito" element={<Carrito />} />
         <Route path="/novedades" element={<Novedades />} />
         <Route path="/nosotros" element={<AboutContact />} />
+        <Route path="/terminos" element={<TermsAndConditions />} />
+        <Route path="/privacidad" element={<PrivacyPolicy />} />
+        <Route path="/envios" element={<ShippingPolicy />} />
 
         
       <Route path="*" element={<Navigate to="/" replace />} />{/* Redirección por defecto */}

@@ -1,0 +1,231 @@
+/* =========================================
+   1. MÓVIL (Base < 768px)
+   ========================================= */
+.terms-page {
+  min-height: calc(100vh - 140px);
+  background-color: #F4F5F7;
+  padding: 2rem 1rem 3.5rem;
+  font-family: 'Inter', sans-serif;
+}
+
+.terms-container {
+  max-width: 860px;
+  margin: 0 auto;
+}
+
+.terms-topbar {
+  margin-bottom: 1.25rem;
+}
+
+.terms-back-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: #1E2E5C;
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+
+.terms-back-link:hover {
+  color: #141F40;
+  text-decoration: underline;
+}
+
+/* Tarjeta principal */
+.terms-card {
+  background-color: #FFFFFF;
+  border: 1px solid #E2E8F0;
+  border-radius: 16px;
+  padding: 2rem 1.35rem;
+  box-shadow: 0 6px 20px rgba(26, 32, 44, 0.04);
+}
+
+.terms-header {
+  text-align: center;
+  padding-bottom: 1.75rem;
+  border-bottom: 1px solid #E2E8F0;
+  margin-bottom: 1.75rem;
+}
+
+.terms-header__icon {
+  width: 52px;
+  height: 52px;
+  border-radius: 12px;
+  background-color: #E8EDF7;
+  color: #1E2E5C;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 0.9rem;
+}
+
+.terms-header__eyebrow {
+  display: block;
+  font-size: 0.78rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: #E58E26;
+  margin-bottom: 0.4rem;
+}
+
+.terms-header__title {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-weight: 800;
+  font-size: 1.65rem;
+  letter-spacing: -0.025em;
+  color: #1A202C;
+  margin: 0 0 0.5rem 0;
+}
+
+.terms-header__meta {
+  font-size: 0.85rem;
+  color: #5A6577;
+  margin: 0;
+}
+
+.terms-header__meta strong {
+  color: #1E2E5C;
+}
+
+/* Índice */
+.terms-index {
+  background-color: #F4F5F7;
+  border: 1px solid #E2E8F0;
+  border-radius: 12px;
+  padding: 1.25rem;
+  margin-bottom: 2rem;
+}
+
+.terms-index__label {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: #1A202C;
+  margin-bottom: 0.75rem;
+}
+
+.terms-index__list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0.5rem;
+}
+
+.terms-index__list a {
+  font-size: 0.85rem;
+  color: #1E2E5C;
+  text-decoration: none;
+  font-weight: 500;
+}
+
+.terms-index__list a:hover {
+  text-decoration: underline;
+}
+
+/* Secciones legales */
+.terms-content {
+  display: flex;
+  flex-direction: column;
+  gap: 1.75rem;
+}
+
+.terms-section {
+  scroll-margin-top: 95px;
+}
+
+.terms-section h2 {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-weight: 700;
+  font-size: 1.12rem;
+  color: #1A202C;
+  margin: 0 0 0.5rem 0;
+}
+
+.terms-section p {
+  font-size: 0.93rem;
+  line-height: 1.7;
+  color: #5A6577;
+  margin: 0;
+}
+
+/* Pie de tarjeta */
+.terms-footer {
+  margin-top: 2.25rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid #E2E8F0;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  align-items: flex-start;
+}
+
+.terms-footer__badge {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.6rem;
+  font-size: 0.86rem;
+  color: #5A6577;
+  line-height: 1.45;
+}
+
+.terms-footer__badge svg {
+  color: #15803D;
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+.terms-footer__badge strong {
+  color: #1A202C;
+}
+
+.terms-footer__btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background-color: #1E2E5C;
+  color: #FFFFFF;
+  font-size: 0.86rem;
+  font-weight: 600;
+  padding: 0.65rem 1.2rem;
+  border-radius: 8px;
+  text-decoration: none;
+  transition: background-color 0.2s ease;
+}
+
+.terms-footer__btn:hover {
+  background-color: #141F40;
+}
+
+/* =========================================
+   2. TABLET Y ESCRITORIO (>= 768px)
+   ========================================= */
+@media (min-width: 768px) {
+  .terms-page {
+    padding: 3rem 2rem 4rem;
+  }
+
+  .terms-card {
+    padding: 3rem 3.25rem;
+  }
+
+  .terms-header__title {
+    font-size: 2rem;
+  }
+
+  .terms-index__list {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .terms-footer {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+  }
+}

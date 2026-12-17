@@ -66,7 +66,7 @@ export const AboutUs = () => {
               enriquecedora.
             </p>
 
-            <Link to="/principal" className="about__cta">
+            <Link to="/catalogo" className="about__cta">
               Explorar nuestra librería <ArrowRight size={17} />
             </Link>
           </div>
