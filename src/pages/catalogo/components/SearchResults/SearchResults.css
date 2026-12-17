@@ -1,0 +1,32 @@
+.search-results {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 16px;
+    padding: 20px;
+    margin-bottom: 24px;
+    background-color: #f1f5f9;
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+}
+
+.search-results h2 {
+    margin: 0 0 8px;
+    color: #1e293b;
+}
+
+.search-results p {
+    margin: 0;
+    color: #64748b;
+}
+
+.search-results a {
+    color: #2563eb;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.search-results a:hover {
+    text-decoration: underline;
+}

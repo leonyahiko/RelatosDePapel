@@ -14,11 +14,11 @@ import './Header.css';
   const navigate = useNavigate();                                    // Hook de React Router para navegar programáticamente
   const { user, isAuthenticated} = useAuth();
 
-  // Función para manejar la búsqueda rápida hacia la vista principal
+  // Función para manejar la búsqueda rápida hacia la vista catalogo Cambio hecho por Fabian
   const handleSearch = (e) => {
     e.preventDefault();
     if (searchTerm.trim()) {
-      navigate(`/principal?q=${encodeURIComponent(searchTerm.trim())}`);
+      navigate(`/catalogo?q=${encodeURIComponent(searchTerm.trim())}`);
     }
   };
 
