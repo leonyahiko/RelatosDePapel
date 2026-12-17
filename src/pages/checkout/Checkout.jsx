@@ -2,8 +2,6 @@ import { useRef, useState } from "react"
 import { Link, useNavigate } from "react-router-dom"
 import { useAuth } from "../perfil/context/AuthContext"
 import { useCart } from "./context/CartContext"
-import { useCheckoutSummary } from "./hooks/useCheckoutSummary"
-import { formatMoney } from "./utils/money"
 import "../../components/ui/Button/Button.css"
 import "./Checkout.css"
 import { saveOrder } from "../perfil/utils/orderRepository"
@@ -11,24 +9,22 @@ import useCoupon from "../carrito/hooks/useCoupon"
 import CouponEntry from "../carrito/components/CouponEntry"
 import useLanguage from "../../hooks/useLanguage"
 
-/** @typedef {'card' | 'paypal' | 'pse'} PaymentMethod */
-
 const paymentLabels = {
-  card: "Datos de la tarjeta",
-  paypal: "Pago con PayPal",
-  pse: "Transferencia PSE",
+  card: "cardDetails",
+  paypal: "paypalDetails",
+  pse: "pseDetails",
 }
 
 function Checkout() {
   const navigate = useNavigate()
   const { user } = useAuth()
-  const { items, clearCart } = useCart()
-  const { lines, totalUnits, subtotal, currency } = useCheckoutSummary(items)
+  const { items, lines, clearCart, totalUnits, subtotal } = useCart()
   const coupon = useCoupon()
-  const { t } = useLanguage()
+  const { t, formatPrice, countLabel } = useLanguage()
+  const couponInvalid = Boolean(coupon.code && coupon.status !== "valid")
   const [orderError, setOrderError] = useState("")
   const submitting = useRef(false)
-  const [paymentMethod, setPaymentMethod] = useState(/** @type {PaymentMethod} */ ("card"))
+  const [paymentMethod, setPaymentMethod] = useState("card")
 
   const handlePay = () => {
     if (items.length === 0 || submitting.current) {
@@ -39,9 +35,8 @@ function Checkout() {
       setOrderError("orderSaveError")
       return
     }
-    const currentCoupon = coupon.quote()
+    const currentCoupon = coupon.revalidate()
     if (currentCoupon.code && currentCoupon.status !== "valid") {
-      setOrderError("couponRecheck")
       return
     }
     submitting.current = true
@@ -56,7 +51,6 @@ function Checkout() {
       return
     }
     window.alert(t("orderSuccess"))
-    coupon.clearCoupon()
     clearCart()
     navigate("/catalogo")
   }
@@ -65,9 +59,9 @@ function Checkout() {
     return (
       <main className="checkout">
         <div className="checkout__container">
-          <p className="checkout__description">Tu carrito está vacío.</p>
+          <p className="checkout__description">{t("emptyCheckout")}</p>
           <Link className="checkout__back" to="/catalogo">
-            Ir al catálogo
+            {t("goCatalog")}
           </Link>
         </div>
       </main>
@@ -77,49 +71,49 @@ function Checkout() {
   return (
     <main className="checkout">
       <div className="checkout__container">
-        <nav className="checkout__steps" aria-label="Progreso de compra">
+        <nav className="checkout__steps" aria-label={t("steps")}>
           <div className="checkout__step checkout__step--completed">
             <span className="checkout__step-number">1</span>
-            <span>Carrito</span>
+            <span>{t("cart")}</span>
           </div>
           <span className="checkout__step-line checkout__step-line--completed" />
           <div className="checkout__step checkout__step--active" aria-current="step">
             <span className="checkout__step-number">2</span>
-            <span>Pago</span>
+            <span>{t("payment")}</span>
           </div>
           <span className="checkout__step-line" />
           <div className="checkout__step">
             <span className="checkout__step-number">3</span>
-            <span>Confirmación</span>
+            <span>{t("confirmation")}</span>
           </div>
         </nav>
 
         <Link className="checkout__back" to="/carrito">
-          <span aria-hidden="true">←</span> Volver al carrito
+          <span aria-hidden="true">←</span> {t("backToCart")}
         </Link>
 
         <div className="checkout__layout">
-          <section className="checkout__form-column" aria-label="Información de pago">
+          <section className="checkout__form-column" aria-label={t("paymentInfo")}>
             <section className="checkout__section">
               <div className="checkout__section-heading">
                 <div>
-                  <p className="checkout__eyebrow">PASO 2 DE 3</p>
-                  <h1 className="checkout__title">Selecciona tu método de pago</h1>
+                  <p className="checkout__eyebrow">{t("stepTwo")}</p>
+                  <h1 className="checkout__title">{t("choosePayment")}</h1>
                   <p className="checkout__description">
-                    Elige cómo quieres realizar el pago de tu pedido.
+                    {t("paymentIntro")}
                   </p>
                 </div>
               </div>
 
-              <div className="checkout__payment-options" role="radiogroup" aria-label="Método de pago">
+              <div className="checkout__payment-options" role="radiogroup" aria-label={t("paymentMethod")}>
                 <button
                   type="button"
                   className={`checkout__payment-option${paymentMethod === "card" ? " checkout__payment-option--selected" : ""}`}
                   onClick={() => setPaymentMethod("card")}
                 >
                   <span className="checkout__radio" />
-                  <span className="checkout__payment-label">Tarjeta</span>
-                  <span className="checkout__payment-detail">Crédito / Débito</span>
+                  <span className="checkout__payment-label">{t("card")}</span>
+                  <span className="checkout__payment-detail">{t("cardType")}</span>
                   <span className="checkout__payment-symbol" aria-hidden="true">▰</span>
                 </button>
                 <button
@@ -129,7 +123,7 @@ function Checkout() {
                 >
                   <span className="checkout__radio" />
                   <span className="checkout__payment-label">PayPal</span>
-                  <span className="checkout__payment-detail">Cuenta PayPal</span>
+                  <span className="checkout__payment-detail">{t("paypalAccount")}</span>
                   <span className="checkout__payment-symbol checkout__payment-symbol--paypal" aria-hidden="true">P</span>
                 </button>
                 <button
@@ -139,7 +133,7 @@ function Checkout() {
                 >
                   <span className="checkout__radio" />
                   <span className="checkout__payment-label">PSE</span>
-                  <span className="checkout__payment-detail">Transferencia</span>
+                  <span className="checkout__payment-detail">{t("transfer")}</span>
                   <span className="checkout__payment-symbol" aria-hidden="true">↗</span>
                 </button>
               </div>
@@ -147,41 +141,41 @@ function Checkout() {
               <div className="checkout__panel checkout__panel--payment">
                 <div className="checkout__panel-heading">
                   <div>
-                    <h2 className="checkout__panel-title">{paymentLabels[paymentMethod]}</h2>
+                    <h2 className="checkout__panel-title">{t(paymentLabels[paymentMethod])}</h2>
                     <p className="checkout__panel-subtitle">
                       {paymentMethod === "card" &&
-                        "Ingresa la información tal como aparece en tu tarjeta."}
+                        t("cardHint")}
                       {paymentMethod === "paypal" &&
-                        "Serás redirigido a PayPal para autorizar el pago."}
+                        t("paypalHint")}
                       {paymentMethod === "pse" &&
-                        "Completarás la transferencia en la plataforma PSE."}
+                        t("pseHint")}
                     </p>
                   </div>
-                  <span className="checkout__secure-mini" aria-label="Pago protegido">▣</span>
+                  <span className="checkout__secure-mini" aria-label={t("securePayment")}>▣</span>
                 </div>
 
                 {paymentMethod === "card" && (
                   <div className="checkout__fields">
                     <label className="checkout__field checkout__field--full">
-                      <span>Nombre en la tarjeta</span>
-                      <input type="text" placeholder="Ej. John Doe" />
+                      <span>{t("cardName")}</span>
+                      <input type="text" placeholder={t("nameExample")} />
                     </label>
                     <label className="checkout__field checkout__field--full">
-                      <span>Número de tarjeta</span>
+                      <span>{t("cardNumber")}</span>
                       <input type="text" placeholder="0000  0000  0000  0000" inputMode="numeric" />
                     </label>
                     <label className="checkout__field">
-                      <span>Fecha de vencimiento</span>
-                      <input type="text" placeholder="MM / AA" />
+                      <span>{t("expiry")}</span>
+                      <input type="text" placeholder={t("expiryHint")} />
                     </label>
                     <label className="checkout__field">
                       <span>CVC / CVV</span>
-                      <input type="text" placeholder="3 dígitos" inputMode="numeric" />
+                      <input type="text" placeholder={t("digits")} inputMode="numeric" />
                     </label>
                     <label className="checkout__field">
-                      <span>Cuotas</span>
-                      <select defaultValue="1 cuota">
-                        <option>1 cuota</option>
+                      <span>{t("instalments")}</span>
+                      <select defaultValue="1">
+                        <option value="1">{t("oneInstalment")}</option>
                       </select>
                     </label>
                   </div>
@@ -192,19 +186,19 @@ function Checkout() {
             <section className="checkout__panel checkout__panel--billing">
               <div className="checkout__panel-heading">
                 <div>
-                  <h2 className="checkout__panel-title">Datos de facturación</h2>
-                  <p className="checkout__panel-subtitle">Necesitamos estos datos para procesar tu compra.</p>
+                  <h2 className="checkout__panel-title">{t("billing")}</h2>
+                  <p className="checkout__panel-subtitle">{t("billingHint")}</p>
                 </div>
               </div>
 
               <div className="checkout__fields">
                 <label className="checkout__field checkout__field--wide">
-                  <span>Correo electrónico</span>
-                  <input type="email" defaultValue={user?.email ?? ""} placeholder="nombre@correo.com" />
+                  <span>{t("email")}</span>
+                  <input type="email" defaultValue={user?.email ?? ""} placeholder={t("emailExample")} />
                 </label>
                 <label className="checkout__field checkout__field--wide">
-                  <span>Ciudad</span>
-                  <input type="text" defaultValue={user?.city ?? ""} placeholder="Tu ciudad" />
+                  <span>{t("city")}</span>
+                  <input type="text" defaultValue={user?.city ?? ""} placeholder={t("cityHint")} />
                 </label>
               </div>
             </section>
@@ -214,25 +208,25 @@ function Checkout() {
             <section className="checkout__resumen">
               <div className="checkout__resumen-heading">
                 <div>
-                  <p className="checkout__eyebrow">TU COMPRA</p>
-                  <h2 className="checkout__resumen-title">Resumen del pedido</h2>
+                  <p className="checkout__eyebrow">{t("yourPurchase")}</p>
+                  <h2 className="checkout__resumen-title">{t("orderSummary")}</h2>
                 </div>
                 <span className="checkout__items-count">
-                  {totalUnits} {totalUnits === 1 ? "libro" : "libros"}
+                  {countLabel(totalUnits, "book")}
                 </span>
               </div>
 
               <div className="checkout__resumen-table">
                 <div className="checkout__resumen-row checkout__resumen-row--head">
-                  <span>Cant.</span>
-                  <span>Producto</span>
-                  <span>Importe</span>
+                  <span>{t("qtyShort")}</span>
+                  <span>{t("product")}</span>
+                  <span>{t("amount")}</span>
                 </div>
                 {lines.map((line) => (
                   <div key={line.bookId} className="checkout__resumen-row">
                     <span>{line.quantity}</span>
-                    <span className="checkout__book-name">{line.title}</span>
-                    <span>{formatMoney(line.lineTotal, line.currency)}</span>
+                    <span className="checkout__book-name">{line.book.title}</span>
+                    <span>{formatPrice(line.lineTotal)}</span>
                   </div>
                 ))}
               </div>
@@ -240,27 +234,29 @@ function Checkout() {
               <CouponEntry />
               <div className="checkout__totals">
                 <div className="checkout__total-line">
-                  <span>Subtotal</span>
-                  <span>{formatMoney(subtotal, currency)}</span>
+                  <span>{t("subtotal")}</span>
+                  <span>{formatPrice(subtotal)}</span>
                 </div>
-                {coupon.discountCents > 0 && <div className="checkout__total-line"><span>{t("discount")} ({coupon.code})</span><span>−{formatMoney(coupon.discountCents / 100, currency)}</span></div>}
+                {coupon.discountCents > 0 && <div className="checkout__total-line"><span>{t("discount")} ({coupon.code})</span><span>−{formatPrice(coupon.discountCents / 100)}</span></div>}
                 <div className="checkout__total-line checkout__total-line--grand">
-                  <strong>Total a pagar</strong>
-                  <strong>{formatMoney(coupon.totalCents / 100, currency)}</strong>
+                  <strong>{t("totalDue")}</strong>
+                  <strong>{formatPrice(coupon.totalCents / 100)}</strong>
                 </div>
               </div>
 
+              {couponInvalid && <p role="alert">{t("couponRecheck")}</p>}
               {orderError && <p role="alert">{t(orderError)}</p>}
               <button
                 className="button btnPpal checkout__pay-button"
                 type="button"
+                disabled={couponInvalid}
                 onClick={handlePay}
               >
-                Pagar ahora <span aria-hidden="true">→</span>
+                {t("payNow")} <span aria-hidden="true">→</span>
               </button>
-              <p className="checkout__security"><span aria-hidden="true">▣</span> Pago 100% seguro</p>
-              <p className="checkout__security-note">Tus datos están protegidos durante toda la transacción.</p>
-              <Link className="checkout__cancel" to="/carrito">Cancelar compra</Link>
+              <p className="checkout__security"><span aria-hidden="true">▣</span> {t("secure")}</p>
+              <p className="checkout__security-note">{t("securityNote")}</p>
+              <Link className="checkout__cancel" to="/carrito">{t("cancelPurchase")}</Link>
             </section>
           </aside>
         </div>

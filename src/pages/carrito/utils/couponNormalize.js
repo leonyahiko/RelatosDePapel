@@ -1,13 +1,7 @@
-/**
- * Maps team JSON (discountPercentage) and rule JSON (type/value) into couponRules input.
- * @param {unknown} raw
- * @returns {{ code: string, type: "percentage" | "fixed", value: number, active: boolean, expiresAt?: string, minSubtotal?: number } | null}
- */
-export function normalizeCouponEntry(raw) {
-  if (!raw || typeof raw !== "object") {
+export function normalizeCouponEntry(entry) {
+  if (!entry || typeof entry !== "object") {
     return null
   }
-  const entry = /** @type {Record<string, unknown>} */ (raw)
   if (typeof entry.code !== "string" || !entry.code.trim()) {
     return null
   }
@@ -23,7 +17,6 @@ export function normalizeCouponEntry(raw) {
   if (!Number.isFinite(value) || value <= 0) {
     return null
   }
-  /** @type {{ code: string, type: "percentage" | "fixed", value: number, active: boolean, expiresAt?: string, minSubtotal?: number }} */
   const normalized = {
     code: entry.code.trim(),
     type,

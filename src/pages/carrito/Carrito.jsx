@@ -28,7 +28,7 @@ export default function Carrito() {
       <div className="cart-footer-note"><Check size={16} aria-hidden="true" /><span>{t("reviewNote")}</span></div>
       {totalUnits > 0 && (
         <div className="cart-mobile-bar" aria-label={t("continuePurchase")}>
-          <div><span>{countLabel(totalUnits, "unit")} · {t("totalEUR")}</span><strong>{formatPrice(subtotal)}</strong></div>
+          <div><span>{countLabel(totalUnits, "unit")} · {t("subtotal")} EUR</span><strong>{formatPrice(subtotal)}</strong></div>
           <Link className="cart-cta" to="/checkout">{t("continue")} <span aria-hidden="true">→</span></Link>
         </div>
       )}
