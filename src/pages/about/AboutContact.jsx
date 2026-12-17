@@ -12,9 +12,13 @@ import {
   CheckCircle2,
   AlertCircle,
 } from "lucide-react";
+import { useScrollReveal } from "../../hooks/useScrollReveal";
 import "./AboutContact.css";
 
 export function AboutContact() {
+
+  const { elementRef, isVisible } = useScrollReveal();
+
   const [formData, setFormData] = useState({
     name: "",
     email: "",
@@ -74,7 +78,7 @@ export function AboutContact() {
   };
 
   return (
-    <section className="about-contact" aria-labelledby="about-contact-title">
+    <section ref={elementRef} className={`about-contact reveal ${isVisible ? 'reveal--visible' : ''}`} aria-labelledby="about-contact-title">
       <div className="about-contact__container">
         {/* =========================================
             SECCIÓN 1: QUIÉNES SOMOS

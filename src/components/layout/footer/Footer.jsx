@@ -1,12 +1,15 @@
 import { Link } from 'react-router-dom';
 import { BookOpen, Mail, MapPin, Phone, ShieldCheck, CreditCard } from 'lucide-react';
 import './Footer.css';
+import { useScrollReveal } from "../../../hooks/useScrollReveal"
 
 export const Footer = () => {
   const currentYear = new Date().getFullYear();
 
+  const { elementRef, isVisible } = useScrollReveal();
+
   return (
-    <footer className="footer">
+    <footer ref={elementRef} className={`footer reveal ${isVisible ? 'reveal--visible' : ''}`} >
       <div className="footer__container">
         {/* Bloque superior: 4 columnas en escritorio */}
         <div className="footer__grid">

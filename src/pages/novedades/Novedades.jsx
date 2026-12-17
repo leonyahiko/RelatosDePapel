@@ -2,9 +2,12 @@ import { useMemo } from "react";
 import { Link } from "react-router-dom";
 import { Sparkles, Tag, Star, ArrowRight, BookOpen } from "lucide-react";
 import books from "../../data/books.json";
+import { useScrollReveal } from "../../hooks/useScrollReveal";
 import "./Novedades.css";
 
 export function Novedades() {
+  const { elementRef, isVisible } = useScrollReveal();
+  
   // 1. Los 3 libros más recientes (los últimos 3 elementos del JSON, ordenados del último hacia atrás)
   const latestBooks = useMemo(() => {
     return books.slice(-3).reverse();
@@ -33,7 +36,7 @@ export function Novedades() {
     }).format(price);
 
   return (
-    <section className="novedades-page" aria-labelledby="novedades-title">
+    <section ref={elementRef} className={`novedades-page reveal ${isVisible ? 'reveal--visible' : ''} `} aria-labelledby="novedades-title">
       <div className="novedades-container">
         {/* Banner superior */}
         <div className="novedades-hero">

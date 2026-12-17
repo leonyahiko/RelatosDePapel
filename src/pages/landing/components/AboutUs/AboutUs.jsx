@@ -1,6 +1,7 @@
 import { Link } from 'react-router-dom';
 import { BookOpen, Globe, HeartHandshake, Award, ArrowRight } from 'lucide-react';
 import { useScrollReveal } from "../../../../hooks/useScrollReveal.js"
+
 import './AboutUs.css';
 
 export const AboutUs = () => {
