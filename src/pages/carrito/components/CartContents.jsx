@@ -2,13 +2,12 @@ import { useRef, useState } from "react"
 import { Link } from "react-router-dom"
 import { ArrowUpRight, BookOpen, Check, Trash2, X } from "lucide-react"
 import { useCart } from "../../checkout/context/CartContext"
-import { centsToUnits } from "../../checkout/utils/money"
 import CartQuantity from "./CartQuantity"
 import useLanguage from "../../../hooks/useLanguage"
 import CartSummary from "./CartSummary/CartSummary"
 
 export default function CartContents({ compact = false }) {
-  const { items, totalUnits, getLineDetail, updateQuantity, removeItem, clearCart } = useCart()
+  const { lines, totalUnits, updateQuantity, removeItem, clearCart } = useCart()
   const { t, countLabel, formatPrice, genreLabel } = useLanguage()
   const [confirmClear, setConfirmClear] = useState(false)
   const [notice, setNotice] = useState(null)
@@ -32,11 +31,11 @@ export default function CartContents({ compact = false }) {
     <div className={`cart-layout${compact ? " cart-layout--compact" : ""}`}>
       <div className="cart-products">
         <div className="cart-products__heading">
-          <h2 tabIndex={-1} ref={heading}>{countLabel(items.length, "book")}<span> / {countLabel(totalUnits, "unit")}</span></h2>
-          {items.length > 0 && !confirmClear && <button className="cart-text-button" type="button" onClick={() => setConfirmClear(true)}><Trash2 size={14} aria-hidden="true" />{t("clear")}</button>}
+          <h2 tabIndex={-1} ref={heading}>{countLabel(lines.length, "book")}<span> / {countLabel(totalUnits, "unit")}</span></h2>
+          {lines.length > 0 && !confirmClear && <button className="cart-text-button" type="button" onClick={() => setConfirmClear(true)}><Trash2 size={14} aria-hidden="true" />{t("clear")}</button>}
         </div>
         <p className="cart-notice" role="status">{notice ? t(notice.key, notice.values) : ""}</p>
-        {confirmClear && items.length > 0 && (
+        {confirmClear && lines.length > 0 && (
           <div className="cart-confirm" role="group" aria-label={t("confirmClear")}>
             <p>{t("clearQuestion")}</p>
             <div>
@@ -45,7 +44,7 @@ export default function CartContents({ compact = false }) {
             </div>
           </div>
         )}
-        {items.length === 0 ? (
+        {lines.length === 0 ? (
           <div className="cart-empty">
             <div className="cart-empty__art"><BookOpen size={68} strokeWidth={1} aria-hidden="true" /></div>
             <p className="cart-eyebrow">{t("emptyEyebrow")}</p>
@@ -55,10 +54,7 @@ export default function CartContents({ compact = false }) {
           </div>
         ) : (
           <ul className="cart-list" aria-label={t("cartBooks")}>
-            {items.map(({ bookId }) => {
-              const detail = getLineDetail(bookId)
-              if (!detail) return null
-              const { book, quantity, lineCents } = detail
+            {lines.map(({ bookId, book, quantity, lineTotal }) => {
               return (
                 <li className="cart-line" key={bookId}>
                   <Link className="cart-line__visual" to={`/libro/${book.id}`} aria-label={t("viewDetail", { title: book.title })}>
@@ -75,7 +71,7 @@ export default function CartContents({ compact = false }) {
                   </div>
                   <div className="cart-line__actions">
                     <button className="cart-remove" type="button" aria-label={t("remove", { title: book.title })} onClick={() => remove(book)}><X size={20} aria-hidden="true" /></button>
-                    <div><span>{t("lineTotal")}</span><strong>{formatPrice(centsToUnits(lineCents))}</strong></div>
+                    <div><span>{t("lineTotal")}</span><strong>{formatPrice(lineTotal)}</strong></div>
                   </div>
                 </li>
               )

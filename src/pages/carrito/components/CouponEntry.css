@@ -1,0 +1,9 @@
+.cart-coupon { margin: 20px 0; color: var(--color-textPpal); font-size: .8rem; }
+.cart-coupon label { display: block; margin-bottom: 8px; font-weight: 600; }
+.cart-coupon__control { display: flex; gap: 8px; }
+.cart-coupon input { min-width: 0; width: 100%; padding: 10px; border: 1px solid var(--bg-border); font: inherit; background: white; color: inherit; }
+.cart-coupon button { border: 1px solid var(--bg-border); padding: 10px; cursor: pointer; background: var(--bg-btnSecond); color: var(--color-textBtnSecond); font: inherit; }
+.cart-coupon__selected { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-top: 10px; }
+.cart-coupon__selected button { border: 0; background: transparent; text-decoration: underline; }
+.cart-coupon__feedback { font-size: .75rem; line-height: 1.6; margin-top: 8px; }
+.cart-coupon :is(input, button):focus-visible { outline: 2px solid var(--bg-acent2); outline-offset: 3px; }

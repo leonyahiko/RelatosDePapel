@@ -107,7 +107,7 @@ function Perfil() {
                       </div>
                       <div className="perfil__pedido-books">
                         {order.items.map((item) => {
-                          const title = findBookById(item.bookId)?.title ?? item.bookId
+                          const title = item.title ?? findBookById(item.bookId)?.title ?? item.bookId
                           return (
                             <span key={`${order.id}-${item.bookId}`} className="perfil__pedido-book">
                               {title}

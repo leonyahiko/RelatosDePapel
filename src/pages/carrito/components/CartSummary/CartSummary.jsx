@@ -15,7 +15,7 @@ export default function CartSummary() {
         <div><dt>{countLabel(totalUnits, "unit")} · {countLabel(items.length, "title")}</dt><dd>{formatPrice(subtotal)}</dd></div>
       </dl>
       <p className="cart-summary__total" aria-live="polite" aria-atomic="true">
-        <span>{t("total")} <small>EUR</small></span><strong>{formatPrice(subtotal)}</strong>
+        <span>{t("subtotal")} <small>EUR</small></span><strong>{formatPrice(subtotal)}</strong>
       </p>
       {totalUnits > 0 ? (
         <Link className="cart-cta" to="/checkout">{t("toCheckout")} <span aria-hidden="true">→</span></Link>

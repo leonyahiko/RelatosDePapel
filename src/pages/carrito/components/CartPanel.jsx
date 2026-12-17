@@ -4,7 +4,6 @@ import { useCart } from "../../checkout/context/CartContext"
 import useLanguage from "../../../hooks/useLanguage"
 import CartContents from "./CartContents"
 import "../Carrito.css"
-
 export default function CartPanel() {
   const catalog = useMatch("/catalogo")
   const detail = useMatch("/libro/:id")
