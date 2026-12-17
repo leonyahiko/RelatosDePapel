@@ -3,13 +3,11 @@ import books from "../../data/books.json"
 import BookCard from "./components/BookCard/BookCard"
 import SearchResults from "./components/SearchResults/SearchResults"
 import useLibraryFilters from "../../hooks/useLibraryFilters"
-import { useScrollReveal } from "../../hooks/useScrollReveal"
 //Clase principal el codigo fué reorganizado por Chatgpt para separar el componente boookcard de Catalogo y me ayudó a terminar el estilo 
 const Catalogo = () => {
- const { search, filteredBooks } = useLibraryFilters(books);
- const { elementRef, isVisible } = useScrollReveal();
+ const { search, filteredBooks } = useLibraryFilters(books)
   return (
-    <section ref={elementRef} className={`catalogo reveal ${isVisible ? 'reveal--visible' : ''}`}>
+    <section className="catalogo">
 
       <div className="catalogo-header">
         <h1>Catálogo de libros</h1>
