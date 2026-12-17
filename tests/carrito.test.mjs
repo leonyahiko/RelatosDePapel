@@ -28,12 +28,14 @@ before(async () => {
   container = document.getElementById("root")
   server = await createServer({ server: { middlewareMode: true, hmr: false }, appType: "custom" })
   App = (await server.ssrLoadModule("/src/App.jsx")).default
-  ;({ CartProvider, useCart } = await server.ssrLoadModule("/src/pages/checkout/context/CartContext.jsx"))
+  ;({ CartProvider } = await server.ssrLoadModule("/src/pages/checkout/context/CartProvider.jsx"))
+  ;({ useCart } = await server.ssrLoadModule("/src/pages/checkout/context/CartContext.jsx"))
   const BaseCartProvider = CartProvider
   const CouponProvider = (await server.ssrLoadModule("/src/pages/carrito/context/CouponProvider.jsx")).default
   const LanguageProvider = (await server.ssrLoadModule("/src/context/LanguageProvider.jsx")).default
   CartProvider = ({ children, coupons }) => h(BaseCartProvider, null, h(CouponProvider, { coupons }, h(LanguageProvider, null, children)))
-  ;({ AuthProvider, useAuth } = await server.ssrLoadModule("/src/pages/perfil/context/AuthContext.jsx"))
+  ;({ AuthProvider } = await server.ssrLoadModule("/src/pages/perfil/context/AuthProvider.jsx"))
+  ;({ useAuth } = await server.ssrLoadModule("/src/pages/perfil/context/AuthContext.jsx"))
   Checkout = (await server.ssrLoadModule("/src/pages/checkout/Checkout.jsx")).default
 })
 
@@ -381,6 +383,7 @@ test("catálogo real → detalle → carrito → login → checkout → pago sim
   await click(button("Añadir al carrito"))
   await click(link("/carrito"))
   assert.match(container.querySelector(".cart-summary__total").textContent, /18,50/)
+  assert.equal(container.querySelector(".cart-coupon"), null)
   await click(link("/checkout"))
   assert.ok(container.querySelector(".login-form"))
   for (const [id, value] of [["email", "lector01@example.com"], ["password", "demo"]]) {
@@ -393,6 +396,16 @@ test("catálogo real → detalle → carrito → login → checkout → pago sim
   await click(container.querySelector(".login-form__submit"))
   assert.ok(container.querySelector(".checkout"))
   assert.equal(badge(), "1")
+  const input = container.querySelector(".cart-coupon input")
+  await act(() => {
+    Object.getOwnPropertyDescriptor(window.HTMLInputElement.prototype, "value").set.call(input, " trama15 ")
+    input.dispatchEvent(new window.Event("input", { bubbles: true }))
+  })
+  await click(container.querySelector('.cart-coupon button[type="submit"]'))
+  await click(button("ES"))
+  assert.match(container.querySelector(".checkout__total-line--grand").textContent, /Total due.*€15\.72/)
+  await click(button("EN"))
+  assert.match(container.querySelector(".checkout__total-line--grand").textContent, /Total a pagar.*15,72/)
   const alerts = []
   window.alert = (message) => alerts.push(message)
   await click(container.querySelector(".checkout__pay-button"))
@@ -403,9 +416,13 @@ test("catálogo real → detalle → carrito → login → checkout → pago sim
   const saved = JSON.parse(window.localStorage.getItem("relatos-de-papel:orders:v1"))
   assert.equal(saved.length, 1)
   assert.equal(saved[0].userId, "user-001")
+  assert.equal(saved[0].subtotal, 18.5)
+  assert.equal(saved[0].couponCode, "TRAMA15")
+  assert.equal(saved[0].discount, 2.78)
+  assert.equal(saved[0].total, 15.72)
   await click(link("/perfil"))
   assert.match(container.querySelector(".perfil__pedido").textContent, new RegExp(saved[0].id))
-  assert.match(container.querySelector(".perfil__pedido").textContent, /18,50/)
+  assert.match(container.querySelector(".perfil__pedido").textContent, /15,72/)
 })
 
 test("pedidos nuevos se conservan, se mezclan con mocks y se separan por usuario", async () => {
@@ -473,6 +490,17 @@ test("cupón compartido, recálculo, eliminación y pedido con descuento sin dup
   await act(() => cart.updateQuantity("book-001", 1))
   assert.match(container.querySelector(".checkout__total-line--grand").textContent, /29,54/)
   await act(() => cart.updateQuantity("book-001", 2))
+  await act(() => cart.removeItem("book-002"))
+  await act(() => cart.updateQuantity("book-001", 1))
+  assert.equal(container.querySelector(".checkout__pay-button").disabled, true)
+  await act(() => cart.clearCart())
+  await act(() => { cart.addItem("book-001", 2); cart.addItem("book-002", 1) })
+  assert.equal(container.querySelector(".cart-coupon__selected"), null)
+  await apply()
+  await act(() => auth.logout())
+  await act(() => auth.login("lector01@example.com"))
+  assert.equal(container.querySelector(".cart-coupon__selected"), null)
+  await apply()
   const pay = container.querySelector(".checkout__pay-button")
   window.alert = () => {}
   await act(() => { pay.click(); pay.click() })
