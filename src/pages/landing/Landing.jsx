@@ -7,7 +7,6 @@ import { BookOfTheMonth } from "./components/libroDelMes/BookOfTheMonth";
 import { Comunidad } from "./components/Comunidad/Comunidad";
 import PopularBooks from "./components/PopularBooks/PopularBooks";
 import AboutUs from "./components/AboutUs/AboutUs";
-//import Login from "../auth/Login/Login";
 
 const Landing = () => {
   return (

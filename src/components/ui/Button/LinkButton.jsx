@@ -1,6 +1,6 @@
 import "./Button.css";
 import { Link } from "react-router-dom";
-export const LinkButton = ({children, variant, fullWidth}) => {
+export const LinkButton = ({children, variant, fullWidth, link}) => {
   const variants = {
         primary: "btnPpal",
         secondary: "btnSecond",
@@ -8,6 +8,6 @@ export const LinkButton = ({children, variant, fullWidth}) => {
         fullAcent:"btnFullAcent"
     };
   return (
-    <Link to={"#"} className={`${variants[variant]} button linkButton ${ fullWidth ? "fullWidth" : ""}`} >{children}</Link>
+    <Link to={`${link}`} className={`${variants[variant]} button linkButton ${ fullWidth ? "fullWidth" : ""}`} >{children}</Link>
   )
 }

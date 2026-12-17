@@ -9,6 +9,8 @@ import Landing from "../pages/landing/Landing"
 import Perfil from "../pages/perfil/Perfil.jsx";
 import Home from "../pages/home/Home.jsx" 
 import { PrivateRoute } from "../pages/perfil/components/PrivateRoute"
+import Novedades from "../pages/novedades/Novedades.jsx"
+import AboutContact from "../pages/about/AboutContact";
 
 
 const AppRouter = () => {
@@ -23,6 +25,8 @@ const AppRouter = () => {
         <Route path="/checkout" element={<PrivateRoute><Checkout /></PrivateRoute>} />
         <Route path="/registro" element={<Registro />} />
         <Route path="/carrito" element={<Carrito />} />
+        <Route path="/novedades" element={<Novedades />} />
+        <Route path="/nosotros" element={<AboutContact />} />
 
         
       <Route path="*" element={<Navigate to="/" replace />} />{/* Redirección por defecto */}

@@ -71,7 +71,7 @@ export const PopularBooks = ({ books }) => {
             </h2>
           </div>
 
-          <Link to="/principal" className="popular__view-all">
+          <Link to="/catalogo" className="popular__view-all">
             Ver catálogo completo <ArrowRight size={16} />
           </Link>
         </div>

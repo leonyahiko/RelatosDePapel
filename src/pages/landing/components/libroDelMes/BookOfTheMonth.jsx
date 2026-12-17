@@ -2,32 +2,32 @@ import { Link } from 'react-router-dom';
 import { Star, ArrowRight } from 'lucide-react';
 import { useScrollReveal } from '../../../../hooks/useScrollReveal';
 import './BookOfTheMonth.css';
-import portada from "../../../../assets/images/fondos/TiempoSuspendido.jpg"
+import books from "../../../../data/books.json"
 
 export const BookOfTheMonth = ({ book }) => {
   // Datos por defecto basados en tu diseño (puedes pasarlos por props desde tu mock data)
 
   const { elementRef, isVisible } = useScrollReveal();
+
+  const book4 = books.find((item) => item.id === "book-004");
   
   const featuredBook = book || {
-    id: 1,
-    title: 'El Tiempo Suspendido',
-    author: 'Elena Ruiz',
-    rating: 4.9,
-    reviewsCount: 240,
-    synopsis:
-      'Una novela cautivadora sobre los secretos de una vieja relojería en el corazón de Praga, donde el tiempo parece detenerse para quienes buscan segundas oportunidades. Una obra maestra contemporánea que entrelaza misterio, historia y redención.',
-    tags: ['Novela Histórica', 'Bestseller 2026'],
-    price: 48000,
-    formatLabel: 'Formato: Físico & Digital',
-    coverUrl: portada
-  };
+  id: book4.id,
+  title: book4.title,
+  author: book4.author,
+  rating: book4.rating,
+  reviewsCount: 240, // No está en el JSON, se mantiene fijo o dinámico
+  synopsis: book4.description,
+  tags: [book4.genre, 'Destacado'], // Aprovechas el campo 'genre' del JSON
+  price: book4.price,
+  formatLabel: 'Formato: Físico & Digital',
+  coverUrl: book4.image
+};
 
-  const formattedPrice = new Intl.NumberFormat('es-CO', {
-    style: 'currency',
-    currency: 'COP',
-    maximumFractionDigits: 0,
-  }).format(featuredBook.price);
+const formattedPrice = new Intl.NumberFormat('es-ES', {
+  style: 'currency',
+  currency: 'EUR',
+}).format(featuredBook.price);
 
   return (
     <section ref={elementRef} className={`botm reveal ${isVisible ? 'reveal--visible' : ''}`} aria-labelledby="botm-title">

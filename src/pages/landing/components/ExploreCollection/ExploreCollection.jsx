@@ -44,7 +44,7 @@ export const ExploreCollection = () => {
         
       </div>
       <div className="explore-collection__verMas">
-        <LinkButton variant={"secondary"} fullWidth={false} >Ver todos</LinkButton>
+        <LinkButton variant={"secondary"} fullWidth={false} link={"catalogo"}>Ver todos</LinkButton>
       </div>
         
     </section>

@@ -60,10 +60,10 @@ const Hero = () => {
 
         {/*Contenedor de botones */}
         <div className="container-buttons">
-          <LinkButton variant={"primary"} fullWidth={isMobile}>
+          <LinkButton variant={"primary"} fullWidth={isMobile} link={"catalogo"}>
             Explorar catálogo
           </LinkButton>
-          <LinkButton variant={"secondary"} fullWidth={isMobile}>
+          <LinkButton variant={"secondary"} fullWidth={isMobile} link={"novedades"}>
             Ver novedades
           </LinkButton>
         </div>
