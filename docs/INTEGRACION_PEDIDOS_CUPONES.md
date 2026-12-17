@@ -38,7 +38,7 @@ Formato esperado: array de objetos. Ejemplo ilustrativo, no un código habilitad
 - minSubtotal: opcional, por defecto 0; importe mínimo en EUR antes del descuento.
 - Un solo cupón por compra, sin acumulación. Los códigos duplicados en el JSON se rechazan.
 
-Los controles de aplicar/quitar están en carrito y checkout y comparten estado. Mensajes ES/EN, subtotal/total, panel y barra móvil se mantienen coherentes. El descuento se recalcula al cambiar cantidades y se limita al subtotal. Checkout vuelve a comprobar condiciones al pagar y no completa el pedido si el cupón seleccionado ya no es válido. El pedido guarda el descuento real aplicado.
+Los controles de aplicar/quitar están solo en checkout; el estado del cupón sigue compartido vía `CouponProvider` (si el usuario vuelve al carrito, el total allí muestra subtotal sin descuento en la UI del carrito). Mensajes ES/EN, subtotal/total, panel y barra móvil se mantienen coherentes. El descuento se recalcula al cambiar cantidades y se limita al subtotal. Checkout vuelve a comprobar condiciones al pagar y no completa el pedido si el cupón seleccionado ya no es válido. El pedido guarda el descuento real aplicado.
 
 La selección de cupón se mantiene al navegar durante la sesión; no se guarda entre recargas. Sin JSON real no hay códigos aceptados. Los códigos TEST15 usados en pruebas solo existen en los fixtures de pruebas, no en producción. Las condiciones son una simulación frontend; una futura API deberá validar nuevamente descuentos, precios y stock.
 

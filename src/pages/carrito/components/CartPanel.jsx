@@ -4,13 +4,10 @@ import { useCart } from "../../checkout/context/CartContext"
 import useLanguage from "../../../hooks/useLanguage"
 import CartContents from "./CartContents"
 import "../Carrito.css"
-import useCoupon from "../hooks/useCoupon"
-
 export default function CartPanel() {
   const catalog = useMatch("/catalogo")
   const detail = useMatch("/libro/:id")
-  const { totalUnits } = useCart()
-  const { totalCents } = useCoupon()
+  const { totalUnits, subtotal } = useCart()
   const { language, t, formatPrice } = useLanguage()
   if (!catalog && !detail) return null
 
@@ -19,7 +16,7 @@ export default function CartPanel() {
       <details>
         <summary>
           <span className="cart-panel__label"><ShoppingBag size={19} aria-hidden="true" />{t("viewCart")} <span className="cart-panel__count">{totalUnits}</span></span>
-          <span className="cart-panel__amount"><strong>{formatPrice(totalCents / 100)}</strong><ChevronDown className="cart-panel__chevron" size={18} aria-hidden="true" /></span>
+          <span className="cart-panel__amount"><strong>{formatPrice(subtotal)}</strong><ChevronDown className="cart-panel__chevron" size={18} aria-hidden="true" /></span>
         </summary>
         <div className="cart-panel__body">
           <CartContents compact />

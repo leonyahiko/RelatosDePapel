@@ -87,7 +87,7 @@ const coupon = useCoupon()
 // coupon.code, coupon.discountCents, coupon.totalCents, coupon.quote(), coupon.clearCoupon()
 ```
 
-- UI compartida: `CouponEntry` en carrito y checkout.
+- UI de cupón: solo en checkout (`CouponEntry`); el carrito muestra subtotal sin aplicar códigos.
 - Totales: subtotal de `useCheckoutSummary` + descuento + **total final** `coupon.totalCents / 100`.
 - Al pagar: `coupon.quote()` debe devolver `status === "valid"` si hay código aplicado.
 
