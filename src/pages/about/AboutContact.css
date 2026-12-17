@@ -1,0 +1,370 @@
+/* =========================================
+   1. MÓVIL (Base < 768px)
+   ========================================= */
+.about-contact {
+  background-color: #F4F5F7;
+  padding: 2.5rem 1rem 3.5rem;
+  font-family: 'Inter', sans-serif;
+}
+
+.about-contact__container {
+  max-width: 1140px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 3rem;
+}
+
+/* --- Bloque 1: Quiénes Somos --- */
+.about-block__header {
+  text-align: center;
+  max-width: 680px;
+  margin: 0 auto 2rem auto;
+}
+
+.about-block__eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  background-color: #E8EDF7;
+  color: #1E2E5C;
+  font-size: 0.78rem;
+  font-weight: 600;
+  padding: 0.35rem 0.85rem;
+  border-radius: 999px;
+  margin-bottom: 0.85rem;
+}
+
+.about-block__title {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-weight: 800;
+  font-size: 1.75rem;
+  letter-spacing: -0.025em;
+  color: #1A202C;
+  margin: 0 0 0.75rem 0;
+}
+
+.about-block__lead {
+  font-size: 0.95rem;
+  line-height: 1.65;
+  color: #5A6577;
+  margin: 0;
+}
+
+.about-block__lead strong {
+  color: #1E2E5C;
+}
+
+.about-block__pillars {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.25rem;
+}
+
+.pillar-card {
+  background-color: #FFFFFF;
+  border: 1px solid #E2E8F0;
+  border-radius: 14px;
+  padding: 1.5rem;
+  box-shadow: 0 4px 14px rgba(26, 32, 44, 0.03);
+}
+
+.pillar-card__icon {
+  width: 44px;
+  height: 44px;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 0.95rem;
+}
+
+.pillar-card__icon--blue {
+  background-color: #E8EDF7;
+  color: #1E2E5C;
+}
+
+.pillar-card__icon--amber {
+  background-color: #FDF4E7;
+  color: #E58E26;
+}
+
+.pillar-card__title {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-weight: 700;
+  font-size: 1.08rem;
+  color: #1A202C;
+  margin: 0 0 0.45rem 0;
+}
+
+.pillar-card__desc {
+  font-size: 0.88rem;
+  line-height: 1.6;
+  color: #5A6577;
+  margin: 0;
+}
+
+/* --- Bloque 2: Contáctanos --- */
+.contact-block {
+  background-color: #FFFFFF;
+  border: 1px solid #E2E8F0;
+  border-radius: 18px;
+  padding: 1.75rem 1.25rem;
+  box-shadow: 0 8px 24px rgba(26, 32, 44, 0.04);
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 2rem;
+}
+
+.contact-info__eyebrow {
+  display: inline-block;
+  background-color: #FDF4E7;
+  color: #B45309;
+  font-size: 0.78rem;
+  font-weight: 600;
+  padding: 0.3rem 0.8rem;
+  border-radius: 999px;
+  margin-bottom: 0.75rem;
+}
+
+.contact-info__title {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-weight: 800;
+  font-size: 1.5rem;
+  letter-spacing: -0.025em;
+  color: #1A202C;
+  margin: 0 0 0.6rem 0;
+}
+
+.contact-info__subtitle {
+  font-size: 0.92rem;
+  line-height: 1.6;
+  color: #5A6577;
+  margin: 0 0 1.5rem 0;
+}
+
+.contact-info__list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 1.1rem;
+}
+
+.contact-info__list li {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.85rem;
+}
+
+.contact-info__icon-box {
+  width: 38px;
+  height: 38px;
+  border-radius: 10px;
+  background-color: #E8EDF7;
+  color: #1E2E5C;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.contact-info__label {
+  display: block;
+  font-size: 0.76rem;
+  color: #5A6577;
+}
+
+.contact-info__value {
+  display: block;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: #1A202C;
+  margin-top: 0.1rem;
+}
+
+/* Formulario */
+.contact-form-card {
+  background-color: #F4F5F7;
+  border: 1px solid #E2E8F0;
+  border-radius: 14px;
+  padding: 1.5rem;
+}
+
+.contact-form {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.contact-form__heading {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-weight: 700;
+  font-size: 1.15rem;
+  color: #1A202C;
+  margin: 0 0 0.25rem 0;
+}
+
+.contact-form__error {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  background-color: #FEF2F2;
+  border: 1px solid #FECACA;
+  color: #B91C1C;
+  font-size: 0.83rem;
+  padding: 0.65rem 0.9rem;
+  border-radius: 8px;
+}
+
+.contact-form__row {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1rem;
+}
+
+.contact-form__group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.contact-form__label {
+  font-size: 0.83rem;
+  font-weight: 600;
+  color: #1A202C;
+}
+
+.contact-form__input,
+.contact-form__textarea {
+  width: 100%;
+  padding: 0.75rem 0.95rem;
+  background-color: #FFFFFF;
+  border: 1px solid #E2E8F0;
+  border-radius: 8px;
+  font-family: 'Inter', sans-serif;
+  font-size: 0.9rem;
+  color: #1A202C;
+  outline: none;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+  box-sizing: border-box;
+}
+
+.contact-form__input:focus,
+.contact-form__textarea:focus {
+  border-color: #1E2E5C;
+  box-shadow: 0 0 0 3px rgba(30, 46, 92, 0.12);
+}
+
+.contact-form__textarea {
+  resize: vertical;
+  min-height: 100px;
+}
+
+.contact-form__submit {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  background-color: #1E2E5C;
+  color: #FFFFFF;
+  font-size: 0.92rem;
+  font-weight: 600;
+  padding: 0.85rem 1.5rem;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+  margin-top: 0.25rem;
+}
+
+.contact-form__submit:hover {
+  background-color: #141F40;
+}
+
+/* Estado de confirmación */
+.contact-success {
+  text-align: center;
+  padding: 2rem 1rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.65rem;
+}
+
+.contact-success__icon {
+  color: #15803D;
+}
+
+.contact-success h3 {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-weight: 800;
+  font-size: 1.2rem;
+  color: #1A202C;
+  margin: 0;
+}
+
+.contact-success p {
+  font-size: 0.9rem;
+  color: #5A6577;
+  line-height: 1.55;
+  margin: 0 0 0.5rem 0;
+}
+
+.contact-success__btn {
+  background-color: #FFFFFF;
+  color: #1E2E5C;
+  border: 1px solid #CBD5E1;
+  font-size: 0.85rem;
+  font-weight: 600;
+  padding: 0.6rem 1.15rem;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+.contact-success__btn:hover {
+  background-color: #E8EDF7;
+}
+
+/* =========================================
+   2. TABLET (768px - 1023px)
+   ========================================= */
+@media (min-width: 768px) {
+  .about-contact {
+    padding: 3.5rem 2rem 4rem;
+  }
+
+  .about-block__title {
+    font-size: 2.1rem;
+  }
+
+  .about-block__pillars {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .contact-block {
+    padding: 2.5rem;
+  }
+
+  .contact-form__row {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+/* =========================================
+   3. ESCRITORIO (>= 1024px)
+   ========================================= */
+@media (min-width: 1024px) {
+  .contact-block {
+    grid-template-columns: 1fr 1.2fr;
+    align-items: center;
+    padding: 3rem 3.5rem;
+    gap: 3.5rem;
+  }
+
+  .contact-form-card {
+    padding: 2rem;
+  }
+}
