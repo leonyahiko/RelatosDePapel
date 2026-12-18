@@ -85,7 +85,7 @@ const formattedPrice = new Intl.NumberFormat('es-ES', {
 
           {/* Precio */}
           <div className="botm__price-block">
-            <span className="botm__price">{formattedPrice} COP</span>
+            <span className="botm__price">{formattedPrice}</span>
             <span className="botm__shipping">Envío gratis incluido</span>
           </div>
 
